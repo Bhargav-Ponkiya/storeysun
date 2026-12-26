@@ -29,7 +29,14 @@ const id = () => useStore.getState().building.data.id;
 
 /** Prices and statuses from the database. If it can't be reached, the list prices from the file stay. */
 export const loadOffers = async () => keep(await call<OffersReply>(`/buildings/${id()}/flats`));
-export const changeOffer = async (flat: string, change: Partial<Offer>) =>
+/** Changes are sent one after another, because the first one creates the visitor's copy. */
+let queue: Promise<unknown> = Promise.resolve();
+export function changeOffer(flat: string, change: Partial<Offer>) {
+  const sent = queue.then(() => sendChange(flat, change));
+  queue = sent.catch(() => {});
+  return sent;
+}
+const sendChange = async (flat: string, change: Partial<Offer>) =>
   keep(await call<OffersReply>(`/buildings/${id()}/flats/${flat}`, 'PATCH', change));
 export const resetOffers = async () => keep(await call<OffersReply>(`/buildings/${id()}/flats`, 'DELETE'));
 

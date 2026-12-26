@@ -83,8 +83,7 @@ export async function search(
   if (!(await takeOne())) return words("Today's free AI searches are used up");
   try {
     const filters = await askModel(ai, sentence, floors);
-    // If the model found nothing, the word reader gets a try before we say so.
-    return isEmpty(filters) ? { filters: readWords(sentence, floors), by: 'ai' } : { filters, by: 'ai' };
+    return isEmpty(filters) ? words('The AI found nothing to filter by') : { filters, by: 'ai' };
   } catch (error) {
     console.error('AI search failed', error instanceof Error ? error.message : error);
     return words('The AI did not answer');

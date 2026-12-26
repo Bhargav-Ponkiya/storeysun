@@ -207,7 +207,7 @@ export function buildBuilding(data: BuildingData): Building {
   });
   for (const [x, z, w, d, h] of data.surroundings.blocks) blockers.push([x, 0, z, x + w, h, z + d]);
 
-  const plate = data.layouts[data.floors[1]!]!.plate;
+  const plate = data.layouts[data.floors[1] ?? data.floors[0]!]!.plate;
   const x0 = Math.min(...plate.map((r) => r[0]));
   const x1 = Math.max(...plate.map((r) => r[0] + r[2]));
   const z0 = Math.min(...plate.map((r) => r[1]));

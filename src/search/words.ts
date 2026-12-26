@@ -25,7 +25,15 @@ function money(amount: string, unit: string | undefined): number | null {
 }
 
 export function readWords(sentence: string, floors: number): Filters {
-  const text = ` ${sentence.toLowerCase().replace(/[–—-]/g, ' ').replace(/\s+/g, ' ')} `;
+  const plain = ` ${sentence.toLowerCase().replace(/[–—-]/g, ' ').replace(/\s+/g, ' ')} `
+    // Turn "no more than" and its cousins round first, or the rules below would read them backwards.
+    .replace(/\b(?:no|not) (?:more than|over|above|higher than|exceeding)\b/g, 'at most')
+    .replace(/\b(?:no|not) (?:less than|fewer than|under|below|lower than)\b/g, 'at least');
+  // A size is taken out of the sentence, so its number can't be read as a price.
+  const size = plain.match(
+    /(at most|under|below|up to|less than)? ?(?:\S+ than |over |above |at least |minimum )?(\d+) ?(?:m2|m²|sqm|sq m\b|square met\w+)/,
+  );
+  const text = size ? plain.replace(size[0], ' ') : plain;
   const found: Partial<Filters> = {};
   const has = (pattern: string) => new RegExp(pattern).test(text);
   const match = (pattern: string) => text.match(new RegExp(pattern));
@@ -58,8 +66,8 @@ export function readWords(sentence: string, floors: number): Filters {
     if (over) found.minPrice = money(over[1]!, over[2]);
   }
 
-  const size = match(`(?:over|above|at least|more than|bigger than|larger than|minimum) (\\d+) ?(?:m2|m²|sqm|square met)`);
-  if (size) found.minArea = Number(size[1]);
+  // There is no filter for a largest size, so "under 80 m²" is left out rather than guessed.
+  if (size && !size[1]) found.minArea = Number(size[2]);
 
   if (has('\\b(morning|sunrise|breakfast|early sun)\\b')) found.sunTime = 'morning';
   else if (has('\\b(evening|sunset|afternoon|after work|late sun)\\b')) found.sunTime = 'evening';
@@ -73,7 +81,9 @@ export function readWords(sentence: string, floors: number): Filters {
     match(`(\\d+)(?:st|nd|rd|th) floor (?:or|and) (?:higher|above|up)`);
   const floorBelow = match(`(?:below|under|lower than) (?:the )?(?:floor (\\d+)|(\\d+)(?:st|nd|rd|th) floor)`);
   const floorExact = match(`(?:on|the) (?:floor (\\d+)|(\\d+)(?:st|nd|rd|th) floor)`);
-  if (floorFrom) found.minFloor = Number(floorFrom[1]);
+  const floorMost = match(`(?:at most|up to) (?:the )?(?:floor (\\d+)|(\\d+)(?:st|nd|rd|th) floor)`);
+  if (floorMost) found.maxFloor = Number(floorMost[1] ?? floorMost[2]);
+  else if (floorFrom) found.minFloor = Number(floorFrom[1]);
   else if (floorUp && Number(floorUp[1]) < floors && /floor/.test(floorUp[0])) found.minFloor = Number(floorUp[1]) + 1;
   else if (floorBelow) found.maxFloor = Number(floorBelow[1] ?? floorBelow[2]) - 1;
   else if (floorExact) found.minFloor = found.maxFloor = Number(floorExact[1] ?? floorExact[2]);

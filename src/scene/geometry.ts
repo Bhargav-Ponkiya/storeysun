@@ -1,4 +1,4 @@
-import { CylinderGeometry, IcosahedronGeometry, Matrix4, Quaternion, Vector3 } from 'three';
+import { type BufferGeometry, CylinderGeometry, IcosahedronGeometry, Matrix4, Quaternion, Vector3 } from 'three';
 import { SLAB, SLAB_EDGE, type Building, type Flat, type Floor } from '../building/plan.ts';
 import type { Rect } from '../building/types.ts';
 import { Mesher } from './mesher.ts';
@@ -194,13 +194,21 @@ function random(seed: number) {
 const inside = ([x, z, w, d]: Rect, px: number, pz: number, margin: number) =>
   px > x - margin && px < x + w + margin && pz > z - margin && pz < z + d + margin;
 
+/** Keeps the window pattern on the walls and off the roofs. */
+function plainRoofs(geometry: BufferGeometry) {
+  const normal = geometry.getAttribute('normal');
+  const uv = geometry.getAttribute('uv');
+  for (let i = 0; i < uv.count; i++) if (normal.getY(i) !== 0) uv.setXY(i, 0, 0);
+  return geometry;
+}
+
 export function neighbourGeometry(building: Building) {
   const m = new Mesher();
   for (const [x, z, w, d, h] of building.data.surroundings.blocks) {
     m.box(x, 0, z, x + w, h, z + d, '#e9ebe8');
     m.box(x - 0.25, h, z - 0.25, x + w + 0.25, h + 0.5, z + d + 0.25, '#f4f4f0');
   }
-  return m.build();
+  return plainRoofs(m.build());
 }
 
 export function farGeometry(building: Building) {
@@ -218,7 +226,7 @@ export function farGeometry(building: Building) {
     if (water && inside(water, x, z, 24)) continue;
     m.box(x - w / 2, 0, z - d / 2, x + w / 2, h, z + d / 2, '#e4e8e6');
   }
-  return m.build();
+  return plainRoofs(m.build());
 }
 
 export function treeGeometry(building: Building) {

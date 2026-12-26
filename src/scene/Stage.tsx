@@ -28,7 +28,6 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { FACING, floorOf, type Building, type Flat, type Floor } from '../building/plan.ts';
-import { hitsBox, type Box } from '../sun/hours.ts';
 import type { Status } from '../building/types.ts';
 import { flatOf, floorNumber, reducedMotion, stopPlaying, useStore, type View } from '../store.ts';
 import { furnitureGeometry } from './furniture.ts';
@@ -618,16 +617,24 @@ function shotFor(building: Building, view: View, aspect: number): Shot {
   // Stand on the sunny side, at the first angle where no neighbour is in the way.
   const middle = new Vector3(cx, building.height * 0.52, cz);
   const shots = [-0.7, 0.7, -0.35, 0.35, -1.05, 1.05].flatMap((turn) =>
-    [1.38, 1.2, 1].map((polar) => from(middle, (building.height * 1.75 + 44) * Math.max(1, 0.95 / aspect), polar, south + turn)),
+    [1.38, 1.31, 1.2, 1].map((polar) =>
+      from(middle, (building.height * 1.75 + 44) * Math.max(1, 0.95 / aspect), polar, south + turn),
+    ),
   );
   const clear = shots.find(({ position }) => {
-    const back = middle.clone().sub(position);
-    const { x, y, z } = position;
-    return !building.data.surroundings.blocks.some((b) => {
-      const box: Box = [b[0] - 3, 0, b[1] - 3, b[0] + b[2] + 3, b[4] + 3, b[1] + b[3] + 3];
-      const within = x > box[0] && x < box[3] && y < box[4] && z > box[2] && z < box[5];
-      return within || hitsBox([x, y, z], back.toArray(), box);
-    });
+    const point = new Vector3();
+    for (let step = 0; step <= 40; step++) {
+      point.lerpVectors(position, middle, step / 40);
+      const { x, y, z } = point;
+      if (
+        building.data.surroundings.blocks.some(
+          ([bx, bz, w, d, h]) => x > bx - 3 && x < bx + w + 3 && z > bz - 3 && z < bz + d + 3 && y < h + 3,
+        )
+      ) {
+        return false;
+      }
+    }
+    return true;
   });
   return clear ?? shots[2]!;
 }

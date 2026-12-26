@@ -142,7 +142,7 @@ export function Sales() {
 function Price({ value, label, save }: { value: number; label: string; save: (price: number) => void }) {
   const [text, setText] = useState(value.toLocaleString('en-GB'));
   const commit = () => {
-    const price = Number(text.replace(/[^\d]/g, ''));
+    const price = Number(text.replace(/[.,]\d{1,2}$/, '').replace(/[^\d]/g, ''));
     if (price > 0 && price !== value) save(price);
     else setText(value.toLocaleString('en-GB'));
   };

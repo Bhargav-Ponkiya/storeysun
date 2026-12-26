@@ -29,6 +29,21 @@ describe('the plain word reader', () => {
   });
 });
 
+describe('phrases that are easy to read backwards', () => {
+  it.each([
+    ['no more than 900k', { maxPrice: 900000 }],
+    ['no more than 2 bedrooms', { maxBedrooms: 2 }],
+    ['not less than 100 m2', { minArea: 100 }],
+    ['flat over 80 m²', { minArea: 80 }],
+    ['flat under 80 m² below 600k', { maxPrice: 600000 }],
+    ['not above floor 5', { maxFloor: 5 }],
+    ['at least 80 m2, at most 700k', { minArea: 80, maxPrice: 700000 }],
+    ['not over 650,000 with evening sun', { maxPrice: 650000, sunTime: 'evening' }],
+  ])('%s', (sentence, expected) => {
+    expect(readWords(sentence, 12)).toEqual({ ...NO_FILTERS, ...expected });
+  });
+});
+
 describe('picking flats', () => {
   it('returns only real flats that fit, for all 30 searches', () => {
     expect(cases).toHaveLength(30);
