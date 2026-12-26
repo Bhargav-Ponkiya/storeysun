@@ -54,11 +54,20 @@ export function Search() {
     setFilters(answer.filters);
     setOpen(true);
   };
-  const change = (key: keyof Filters, value: unknown) => setFilters((f) => cleanFilters({ ...f, [key]: value === '' ? null : value }));
+  const change = (key: keyof Filters, value: unknown) =>
+    setFilters((f) => cleanFilters({ ...f, [key]: value === '' ? null : value }));
   const field = (key: 'minBedrooms' | 'maxPrice' | 'minFloor' | 'minSunHours' | 'minArea', label: string, step: number) => (
     <label>
       {label}
-      <input type="number" inputMode="decimal" min={0} step={step} value={filters[key] ?? ''} placeholder="Any" onChange={(e) => change(key, e.target.value)} />
+      <input
+        type="number"
+        inputMode="decimal"
+        min={0}
+        step={step}
+        value={filters[key] ?? ''}
+        placeholder="Any"
+        onChange={(e) => change(key, e.target.value)}
+      />
     </label>
   );
   const choice = (key: 'sunTime' | 'facing' | 'sort', label: string, options: Record<string, string>, none = 'Any') => (
@@ -86,7 +95,14 @@ export function Search() {
       >
         <label htmlFor="ask">Say what you want</label>
         <div className="ask">
-          <input id="ask" value={sentence} maxLength={200} placeholder={example} onChange={(e) => setSentence(e.target.value)} autoComplete="off" />
+          <input
+            id="ask"
+            value={sentence}
+            maxLength={200}
+            placeholder={example}
+            onChange={(e) => setSentence(e.target.value)}
+            autoComplete="off"
+          />
           <button type="submit" disabled={busy}>
             {busy ? 'Reading…' : 'Find'}
           </button>
@@ -116,7 +132,13 @@ export function Search() {
               ]
                 .filter((x) => x !== false)
                 .map(([key, text]) => (
-                  <button key={key} type="button" className="chip" onClick={() => change(key, key === 'includeSold' ? false : null)} aria-label={`Remove: ${text}`}>
+                  <button
+                    key={key}
+                    type="button"
+                    className="chip"
+                    onClick={() => change(key, key === 'includeSold' ? false : null)}
+                    aria-label={`Remove: ${text}`}
+                  >
                     {text} ×
                   </button>
                 ))}
@@ -127,10 +149,14 @@ export function Search() {
       <div aria-live="polite">
         {reply && (
           <p className="note">
-            {reply.by === 'ai' ? 'AI turned your sentence into the filters above. It never sees or picks the flats.' : `${reply.note ?? 'AI search is off'}, so a simple word reader set the filters. Check them.`}
+            {reply.by === 'ai'
+              ? 'AI turned your sentence into the filters above. It never sees or picks the flats.'
+              : `${reply.note ?? 'AI search is off'}, so a simple word reader set the filters. Check them.`}
           </p>
         )}
-        {reply && !active && <p className="note">I couldn't find anything to filter by in that. Try a price, bedrooms, a floor or a time of day.</p>}
+        {reply && !active && (
+          <p className="note">I couldn't find anything to filter by in that. Try a price, bedrooms, a floor or a time of day.</p>
+        )}
         {found && (
           <div className="found">
             <p>
@@ -138,7 +164,9 @@ export function Search() {
                 {found.length === 0 ? 'No flat fits' : found.length === 1 ? '1 flat fits' : `${found.length} flats fit`}
               </strong>
               {found.length === 0 && '. Loosen a filter.'}
-              {filters.sunTime && found.length > 0 && `, each with ${SUNNY_HOURS} hours or more of ${filters.sunTime} sun on an average day`}
+              {filters.sunTime &&
+                found.length > 0 &&
+                `, each with ${SUNNY_HOURS} hours or more of ${filters.sunTime} sun on an average day`}
               <button
                 type="button"
                 className="link"

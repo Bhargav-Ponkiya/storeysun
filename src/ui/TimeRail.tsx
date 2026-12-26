@@ -21,7 +21,8 @@ export function TimeRail() {
   const { rise, set } = daylightOf(building, day);
   const curve = useMemo(() => {
     const points: string[] = [];
-    for (let m = 0; m <= 1440; m += 10) points.push(`${m},${(TOP - Math.max(-12, sunNow(building, day, m).altitude) * RISE).toFixed(1)}`);
+    for (let m = 0; m <= 1440; m += 10)
+      points.push(`${m},${(TOP - Math.max(-12, sunNow(building, day, m).altitude) * RISE).toFixed(1)}`);
     return points.join(' ');
   }, [building, day]);
   const sun = sunNow(building, day, minute);
@@ -35,7 +36,12 @@ export function TimeRail() {
   return (
     <section className="rail" aria-label="Date and time">
       <div className="now">
-        <button type="button" className="play" onClick={() => (playing ? stopPlaying() : playDay())} aria-label={playing ? 'Pause' : 'Play the day from sunrise to sunset'}>
+        <button
+          type="button"
+          className="play"
+          onClick={() => (playing ? stopPlaying() : playDay())}
+          aria-label={playing ? 'Pause' : 'Play the day from sunrise to sunset'}
+        >
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
             {playing ? <path d="M5 3h4v14H5zM11 3h4v14h-4z" /> : <path d="M5 2.5 17 10 5 17.5z" />}
           </svg>
@@ -58,8 +64,21 @@ export function TimeRail() {
           <polyline points={curve} />
           <line x1="0" x2="1440" y1={TOP} y2={TOP} />
         </svg>
-        <span className="sun" style={{ left: `${(minute / 1440) * 100}%`, top: `${y}%` }} data-down={sun.altitude < 0 || undefined} />
-        <input type="range" min={0} max={1439} step={5} value={Math.round(minute)} onChange={(e) => change(Number(e.target.value))} aria-label="Time of day" aria-valuetext={spoken} />
+        <span
+          className="sun"
+          style={{ left: `${(minute / 1440) * 100}%`, top: `${y}%` }}
+          data-down={sun.altitude < 0 || undefined}
+        />
+        <input
+          type="range"
+          min={0}
+          max={1439}
+          step={5}
+          value={Math.round(minute)}
+          onChange={(e) => change(Number(e.target.value))}
+          aria-label="Time of day"
+          aria-valuetext={spoken}
+        />
         <span className="tick" style={{ left: `${(rise / 1440) * 100}%` }}>
           {formatTime(rise)}
         </span>
@@ -70,7 +89,14 @@ export function TimeRail() {
       <div className="year">
         <label>
           <span>Date</span>
-          <input type="range" min={1} max={365} value={day} onChange={(e) => useStore.setState({ day: Number(e.target.value) })} aria-valuetext={`${date.day} ${MONTHS[date.month - 1]}`} />
+          <input
+            type="range"
+            min={1}
+            max={365}
+            value={day}
+            onChange={(e) => useStore.setState({ day: Number(e.target.value) })}
+            aria-valuetext={`${date.day} ${MONTHS[date.month - 1]}`}
+          />
         </label>
         <div>
           {MARKS.map(([label, month, d]) => {

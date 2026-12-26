@@ -18,9 +18,7 @@ export function sunPosition(utcMs: number, latitude: number, longitude: number):
   const meanLongitude = wrap(280.46646 + 36000.76983 * centuries);
   const anomaly = wrap(357.52911 + 35999.05029 * centuries) * RAD;
   const centre =
-    (1.914602 - 0.004817 * centuries) * Math.sin(anomaly) +
-    0.019993 * Math.sin(2 * anomaly) +
-    0.000289 * Math.sin(3 * anomaly);
+    (1.914602 - 0.004817 * centuries) * Math.sin(anomaly) + 0.019993 * Math.sin(2 * anomaly) + 0.000289 * Math.sin(3 * anomaly);
   const eclipticLongitude = (meanLongitude + centre - 0.00569) * RAD;
   const tilt = (23.439291 - 0.0130042 * centuries) * RAD;
 
@@ -31,9 +29,7 @@ export function sunPosition(utcMs: number, latitude: number, longitude: number):
   const hourAngle = siderealTime - rightAscension;
   const lat = latitude * RAD;
 
-  const altitude = Math.asin(
-    Math.sin(lat) * Math.sin(declination) + Math.cos(lat) * Math.cos(declination) * Math.cos(hourAngle),
-  );
+  const altitude = Math.asin(Math.sin(lat) * Math.sin(declination) + Math.cos(lat) * Math.cos(declination) * Math.cos(hourAngle));
   const azimuth = Math.atan2(
     -Math.cos(declination) * Math.sin(hourAngle),
     Math.sin(declination) * Math.cos(lat) - Math.cos(declination) * Math.cos(hourAngle) * Math.sin(lat),

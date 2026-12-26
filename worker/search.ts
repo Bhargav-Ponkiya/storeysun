@@ -23,7 +23,20 @@ const SCHEMA = {
     includeSold: { type: 'boolean' },
     sort: oneOf(SORTS),
   },
-  required: ['minBedrooms', 'maxBedrooms', 'minPrice', 'maxPrice', 'minArea', 'minFloor', 'maxFloor', 'sunTime', 'minSunHours', 'facing', 'includeSold', 'sort'],
+  required: [
+    'minBedrooms',
+    'maxBedrooms',
+    'minPrice',
+    'maxPrice',
+    'minArea',
+    'minFloor',
+    'maxFloor',
+    'sunTime',
+    'minSunHours',
+    'facing',
+    'includeSold',
+    'sort',
+  ],
 };
 
 const instructions = (floors: number) => `You turn a home buyer's sentence into search filters. Reply with JSON only.

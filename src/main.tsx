@@ -22,7 +22,12 @@ function NotFound() {
   );
 }
 
-const pages: Record<string, () => React.JSX.Element> = { '/': Explorer, '/your-window': YourWindow, '/sales': Sales, '/studios': Studios };
+const pages: Record<string, () => React.JSX.Element> = {
+  '/': Explorer,
+  '/your-window': YourWindow,
+  '/sales': Sales,
+  '/studios': Studios,
+};
 const path = location.pathname.replace(/(.)\/$/, '$1');
 const Page = pages[path] ?? NotFound;
 

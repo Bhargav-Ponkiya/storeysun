@@ -70,8 +70,20 @@ export function YourWindow() {
           <div>
             {WAYS.map((way, i) => (
               <label key={way} style={{ '--turn': `${i * 45}deg` } as React.CSSProperties}>
-                <input type="radio" name="facing" value={i * 45} checked={facing === i * 45} onChange={() => setFacing(i * 45)} aria-label={way} />
-                <span aria-hidden="true">{way.split('-').map((p) => p[0]!.toUpperCase()).join('')}</span>
+                <input
+                  type="radio"
+                  name="facing"
+                  value={i * 45}
+                  checked={facing === i * 45}
+                  onChange={() => setFacing(i * 45)}
+                  aria-label={way}
+                />
+                <span aria-hidden="true">
+                  {way
+                    .split('-')
+                    .map((p) => p[0]!.toUpperCase())
+                    .join('')}
+                </span>
               </label>
             ))}
             <i aria-hidden="true" style={{ rotate: `${facing}deg` }} />
@@ -79,7 +91,15 @@ export function YourWindow() {
           <p className="note">Stand at the window with a compass app open and read which way you are looking.</p>
         </fieldset>
         {range('Your floor', floor, setFloor, 30, floor === 0 ? 'ground' : String(floor))}
-        {range('Building opposite', oppositeFloors, setOppositeFloors, 40, oppositeFloors === 0 ? 'none' : `${oppositeFloors} ${oppositeFloors === 1 ? 'floor' : 'floors'}, about ${oppositeFloors * STOREY} m`)}
+        {range(
+          'Building opposite',
+          oppositeFloors,
+          setOppositeFloors,
+          40,
+          oppositeFloors === 0
+            ? 'none'
+            : `${oppositeFloors} ${oppositeFloors === 1 ? 'floor' : 'floors'}, about ${oppositeFloors * STOREY} m`,
+        )}
         {oppositeFloors > 0 && range('Distance to it', distance, setDistance, 100, `${distance} m`, 3)}
         <label className="tick-box">
           <input type="checkbox" checked={balconyAbove} onChange={(e) => setBalcony(e.target.checked)} />
@@ -95,18 +115,22 @@ export function YourWindow() {
           {average.total < 0.1
             ? 'Almost no direct sun reaches this window. Daylight still does.'
             : `Most of it comes ${most[0]}. ${MONTHS[best]} is best with ${totals[best]!.toFixed(1)} hours, ${MONTHS[worst]} is lowest with ${totals[worst]!.toFixed(1)}.`}
-          {lost > 0.2 && ` Without ${oppositeFloors > 0 && balconyAbove ? 'the building opposite and the balcony' : oppositeFloors > 0 ? 'the building opposite' : 'the balcony'} it would be ${open.toFixed(1)}.`}
+          {lost > 0.2 &&
+            ` Without ${oppositeFloors > 0 && balconyAbove ? 'the building opposite and the balcony' : oppositeFloors > 0 ? 'the building opposite' : 'the balcony'} it would be ${open.toFixed(1)}.`}
         </p>
         <MonthBars values={totals} label="Hours of direct sun a day, on the 21st of each month" />
         <Section own={own} />
         <details>
           <summary>What this estimate leaves out</summary>
           <p>
-            Clouds, trees, hills, and buildings to the side. It assumes floors of {STOREY} m, a building opposite that is {OPPOSITE_WIDTH} m wide and straight ahead, a balcony {BALCONY} m deep, and checks the middle of the window, {EYE} m above your floor. The sun's position is checked against NASA data and is within 0.05 degrees.
+            Clouds, trees, hills, and buildings to the side. It assumes floors of {STOREY} m, a building opposite that is{' '}
+            {OPPOSITE_WIDTH} m wide and straight ahead, a balcony {BALCONY} m deep, and checks the middle of the window, {EYE} m
+            above your floor. The sun's position is checked against NASA data and is within 0.05 degrees.
           </p>
         </details>
         <p className="note">
-          Want real buildings on a map? <a href="https://www.shadowmap.org/">Shadowmap</a> and <a href="https://shademap.app/">ShadeMap</a> do that.
+          Want real buildings on a map? <a href="https://www.shadowmap.org/">Shadowmap</a> and{' '}
+          <a href="https://shademap.app/">ShadeMap</a> do that.
         </p>
       </section>
     </main>
@@ -131,17 +155,27 @@ function Section({ own }: { own: OwnWindow }) {
     }
     return best && best.ahead > 0.85 ? best.angle : null;
   };
-  const rays = ([[6, 'June'], [12, 'December']] as const).map(([month, name]) => ({ name, angle: ray(month) }));
+  const rays = (
+    [
+      [6, 'June'],
+      [12, 'December'],
+    ] as const
+  ).map(([month, name]) => ({ name, angle: ray(month) }));
   const scale = 100 / wide;
   const Y = (h: number) => (high - h) * scale;
   return (
     <figure className="section">
-      <svg viewBox={`-12 -6 124 ${high * scale + 9}`} role="img" aria-label="A cut through the street with your window on the left and the building opposite on the right">
+      <svg
+        viewBox={`-12 -6 124 ${high * scale + 9}`}
+        role="img"
+        aria-label="A cut through the street with your window on the left and the building opposite on the right"
+      >
         {rays.map(({ name, angle }) => {
           if (angle === null) return null;
-          const reach = Math.min(wide / Math.cos(angle), (high - eye + 2) / Math.sin(angle));
+          const reach = Math.min(wide / Math.cos(angle), (high - eye - 3) / Math.sin(angle));
           const at = [Math.cos(angle) * reach, eye + Math.sin(angle) * reach] as const;
-          const blocked = own.oppositeFloors > 0 && eye + Math.tan(angle) * own.distance < top && Math.cos(angle) * reach > own.distance;
+          const blocked =
+            own.oppositeFloors > 0 && eye + Math.tan(angle) * own.distance < top && Math.cos(angle) * reach > own.distance;
           return (
             <g key={name} className="ray" data-blocked={blocked || undefined}>
               <line x1={0} y1={Y(eye)} x2={at[0] * scale} y2={Y(at[1])} />
@@ -161,7 +195,13 @@ function Section({ own }: { own: OwnWindow }) {
       <figcaption>
         {rays.every((r) => r.angle === null)
           ? 'The sun never stands straight in front of this window, so it only comes from the side.'
-          : 'The sun on 21 June and 21 December, when it is most nearly straight in front of the window. A dashed line is blocked.'}
+          : `The sun on 21 ${rays
+              .filter((r) => r.angle !== null)
+              .map((r) => r.name)
+              .join(' and 21 ')}, at the moment it is most nearly straight in front of the window. A dashed line is blocked.`}
+        {rays.some((r) => r.angle === null) &&
+          !rays.every((r) => r.angle === null) &&
+          ` In ${rays.find((r) => r.angle === null)!.name} it never is.`}
       </figcaption>
     </figure>
   );

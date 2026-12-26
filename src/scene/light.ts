@@ -33,7 +33,12 @@ export function beams(building: Building, flat: Flat, toSun: Vec3): Beam[] {
 }
 
 function beam(w: PlanWindow, [rx, rz, rw, rd]: Rect, base: number, s: Vec3): Beam {
-  const corners: [number, number][] = [[w.from, w.sill], [w.to, w.sill], [w.to, w.top], [w.from, w.top]];
+  const corners: [number, number][] = [
+    [w.from, w.sill],
+    [w.to, w.sill],
+    [w.to, w.top],
+    [w.from, w.top],
+  ];
   const from = corners.map(([along, y]): Vec3 => (w.axis === 'x' ? [along, base + y, w.line] : [w.line, base + y, along]));
   const to = from.map((p): Vec3 => {
     let t = (p[1] - base - 0.02) / s[1];

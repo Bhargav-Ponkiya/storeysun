@@ -154,7 +154,9 @@ export function finishGeometry(floor: Floor, wet: boolean) {
 /** The space a flat takes up, for picking and highlighting it. */
 export function flatVolume(flat: Flat, floor: Floor, grow = 0.24) {
   const m = new Mesher();
-  for (const { rect: [x, z, w, d] } of flat.rooms) {
+  for (const {
+    rect: [x, z, w, d],
+  } of flat.rooms) {
     m.box(x - grow, floor.base, z - grow, x + w + grow, floor.base + floor.height - SLAB, z + d + grow, '#ffffff');
   }
   return m.build();
@@ -165,7 +167,10 @@ export function veilGeometry(building: Building, flat: Flat | undefined) {
   const others = flat ? building.flats.filter((f) => f.floor === flat.floor && f !== flat) : [];
   for (const other of others) {
     const y = building.floors[other.floor - 1]!.base + CUT + 0.02;
-    for (const { rect: [x, z, w, d] } of other.rooms) m.box(x, y, z, x + w, y + 0.005, z + d, '#ffffff');
+    for (const {
+      rect: [x, z, w, d],
+    } of other.rooms)
+      m.box(x, y, z, x + w, y + 0.005, z + d, '#ffffff');
   }
   return m.build();
 }

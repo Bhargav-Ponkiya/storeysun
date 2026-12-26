@@ -19,7 +19,10 @@ describe.each(files)('%s', (file) => {
     for (const [name, layout] of Object.entries(data.layouts)) {
       const rooms = [layout.core, ...layout.units.flatMap((u) => u.rooms.map((r) => r.rect))];
       const plate = layout.plate.reduce((sum, r) => sum + area(r), 0);
-      expect(rooms.reduce((sum, r) => sum + area(r), 0), name).toBeCloseTo(plate, 3);
+      expect(
+        rooms.reduce((sum, r) => sum + area(r), 0),
+        name,
+      ).toBeCloseTo(plate, 3);
       rooms.forEach((a, i) => rooms.slice(i + 1).forEach((b) => expect(overlap(a, b), name).toBeLessThan(1e-6)));
     }
   });
@@ -44,14 +47,22 @@ describe.each(files)('%s', (file) => {
         for (let round = 0; round < rects.length; round++) {
           for (const d of doors) {
             const mid = (d.from + d.to) / 2;
-            const [a, b] = d.axis === 'x' ? [at(mid, d.line - 0.1), at(mid, d.line + 0.1)] : [at(d.line - 0.1, mid), at(d.line + 0.1, mid)];
+            const [a, b] =
+              d.axis === 'x' ? [at(mid, d.line - 0.1), at(mid, d.line + 0.1)] : [at(d.line - 0.1, mid), at(d.line + 0.1, mid)];
             if (reached.has(a!)) reached.add(b!);
             else if (reached.has(b!)) reached.add(a!);
           }
           unit.rooms.forEach((room, i) =>
             room.open?.forEach((side) => {
               const [x, z, w, d] = room.rect;
-              const next = side === 's' ? at(x + w / 2, z + d + 0.1) : side === 'n' ? at(x + w / 2, z - 0.1) : side === 'e' ? at(x + w + 0.1, z + d / 2) : at(x - 0.1, z + d / 2);
+              const next =
+                side === 's'
+                  ? at(x + w / 2, z + d + 0.1)
+                  : side === 'n'
+                    ? at(x + w / 2, z - 0.1)
+                    : side === 'e'
+                      ? at(x + w + 0.1, z + d / 2)
+                      : at(x - 0.1, z + d / 2);
               if (reached.has(i + 1)) reached.add(next);
               else if (reached.has(next)) reached.add(i + 1);
             }),

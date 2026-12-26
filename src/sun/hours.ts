@@ -99,8 +99,7 @@ export function daylight(
 ): { rise: number; set: number } | null {
   const start = Date.UTC(day.year, day.month - 1, day.day) - offsetMinutes(day, place.timeZone) * 60_000;
   // Sunrise is when the top edge of the sun shows, which with bent light is at -0.833 degrees.
-  const up = (minute: number) =>
-    sunPosition(start + minute * 60_000, place.latitude, place.longitude).altitude > -0.833;
+  const up = (minute: number) => sunPosition(start + minute * 60_000, place.latitude, place.longitude).altitude > -0.833;
   let rise = -1;
   let set = -1;
   for (let minute = 1; minute < 1440; minute++) {

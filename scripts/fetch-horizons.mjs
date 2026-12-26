@@ -32,11 +32,20 @@ for (const [city, lat, lon] of cities) {
   const lines = text.split('$$SOE')[1].split('$$EOE')[0].trim().split('\n');
   lines.forEach((line, i) => {
     const cells = line.split(',').map((c) => c.trim());
-    rows.push({ city, lat, lon, utc: `2026-${times[i].replace(' ', 'T')}:00Z`, printed: cells[0], azimuth: +cells[3], altitude: +cells[4] });
+    rows.push({
+      city,
+      lat,
+      lon,
+      utc: `2026-${times[i].replace(' ', 'T')}:00Z`,
+      printed: cells[0],
+      azimuth: +cells[3],
+      altitude: +cells[4],
+    });
   });
 }
 const out = {
-  source: 'NASA JPL Horizons, https://ssd.jpl.nasa.gov/api/horizons.api, target Sun, quantity 4 (apparent azimuth and elevation), airless',
+  source:
+    'NASA JPL Horizons, https://ssd.jpl.nasa.gov/api/horizons.api, target Sun, quantity 4 (apparent azimuth and elevation), airless',
   fetched: new Date().toISOString().slice(0, 10),
   rows,
 };

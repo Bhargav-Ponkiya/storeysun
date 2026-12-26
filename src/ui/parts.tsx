@@ -68,7 +68,11 @@ export function Plan({ building, flat, sun }: { building: Building; flat: Flat; 
   const north = -building.data.bearing;
   return (
     <figure className="plan">
-      <svg viewBox={`${x0 - 0.6} ${z0 - 0.6} ${x1 - x0 + 1.2} ${z1 - z0 + 1.2}`} role="img" aria-label={`Floor plan. ${lit.length ? `Sun now in: ${lit.join(', ')}` : 'No direct sun now'}`}>
+      <svg
+        viewBox={`${x0 - 0.6} ${z0 - 0.6} ${x1 - x0 + 1.2} ${z1 - z0 + 1.2}`}
+        role="img"
+        aria-label={`Floor plan. ${lit.length ? `Sun now in: ${lit.join(', ')}` : 'No direct sun now'}`}
+      >
         {flat.rooms.map(({ rect: [x, z, w, d], name, kind }, i) => (
           <g key={name + i}>
             <clipPath id={`room${i}`}>
@@ -85,7 +89,11 @@ export function Plan({ building, flat, sun }: { building: Building; flat: Flat; 
             <rect className="wall" x={x} y={z} width={w} height={d} />
             {kind !== 'hall' && kind !== 'bath' && (
               <text x={x + w / 2} y={z + d / 2} textAnchor="middle">
-                {name.replace(' and kitchen', '').replace(' room', '').replace('Main bedroom', 'Bed 1').replace('Bedroom ', 'Bed ')}
+                {name
+                  .replace(' and kitchen', '')
+                  .replace(' room', '')
+                  .replace('Main bedroom', 'Bed 1')
+                  .replace('Bedroom ', 'Bed ')}
               </text>
             )}
           </g>
@@ -93,22 +101,31 @@ export function Plan({ building, flat, sun }: { building: Building; flat: Flat; 
         {flat.rooms
           .flatMap((r) => r.windows)
           .map((w, i) => (
-            <line key={i} className="opening" {...(w.axis === 'x' ? { x1: w.from, x2: w.to, y1: w.line, y2: w.line } : { x1: w.line, x2: w.line, y1: w.from, y2: w.to })} />
+            <line
+              key={i}
+              className="opening"
+              {...(w.axis === 'x'
+                ? { x1: w.from, x2: w.to, y1: w.line, y2: w.line }
+                : { x1: w.line, x2: w.line, y1: w.from, y2: w.to })}
+            />
           ))}
       </svg>
       <figcaption>
         <svg viewBox="-12 -12 24 24" width="22" height="22" aria-hidden="true" style={{ rotate: `${north}deg` }}>
           <path d="M0-10 5 8 0 4-5 8z" fill="currentColor" />
         </svg>
-        <span>{lit.length ? `Sun now in the ${lit.map((n) => n.toLowerCase().replace(' and kitchen', '')).join(', ')}.` : 'No direct sun in this flat right now.'}</span>
+        <span>
+          {lit.length
+            ? `Sun now in the ${lit.map((n) => n.toLowerCase().replace(' and kitchen', '')).join(', ')}.`
+            : 'No direct sun in this flat right now.'}
+        </span>
       </figcaption>
     </figure>
   );
 }
 
-/** Three.js needs WebGL 2. Without it, or if the visitor prefers, pictures are shown instead. */
+/** Three.js needs WebGL 2. Without it, pictures are shown instead. */
 export function canDraw3D(): boolean {
-  if (new URLSearchParams(location.search).has('pictures')) return false;
   try {
     return !!document.createElement('canvas').getContext('webgl2');
   } catch {

@@ -76,8 +76,7 @@ describe('hours of direct sun against cases worked out by hand', () => {
   it('gives a north window in Lisbon nothing in December and something in June', () => {
     const lisbon: Place = { latitude: 38.72, longitude: -9.14, timeZone: 'Europe/Lisbon', bearing: 0 };
     const north: WindowPoint = { at: [0, 0, 0], facing: [0, -1] };
-    const hours = (month: number) =>
-      directSun([north], sunPath({ year: 2026, month, day: 21 }, lisbon, 5), [], 5).total;
+    const hours = (month: number) => directSun([north], sunPath({ year: 2026, month, day: 21 }, lisbon, 5), [], 5).total;
     expect(hours(12)).toBe(0);
     expect(hours(6)).toBeGreaterThan(3);
   });

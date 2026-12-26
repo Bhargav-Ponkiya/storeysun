@@ -178,7 +178,8 @@ function FlatPanel({ building, flat }: { building: Building; flat: Flat }) {
         </p>
       </div>
       <p className="lead">
-        {flat.bedrooms} {flat.bedrooms === 1 ? 'bedroom' : 'bedrooms'}, {flat.area} m², floor {flat.floor}. Living room faces {flat.facing.join(' and ')}.
+        {flat.bedrooms} {flat.bedrooms === 1 ? 'bedroom' : 'bedrooms'}, {flat.area} m², floor {flat.floor}. Living room faces{' '}
+        {flat.facing.join(' and ')}.
       </p>
       <div className="views">
         <button type="button" aria-pressed={view.kind === 'flat'} onClick={() => open({ kind: 'flat', flat: flat.id })}>
@@ -188,7 +189,12 @@ function FlatPanel({ building, flat }: { building: Building; flat: Flat }) {
           (room, i) =>
             room.windows.length > 0 &&
             room.kind !== 'bath' && (
-              <button key={room.name} type="button" aria-pressed={lookOut === i} onClick={() => open({ kind: 'window', flat: flat.id, room: i })}>
+              <button
+                key={room.name}
+                type="button"
+                aria-pressed={lookOut === i}
+                onClick={() => open({ kind: 'window', flat: flat.id, room: i })}
+              >
                 {room.name.replace(' and kitchen', '')} window
               </button>
             ),
@@ -198,13 +204,19 @@ function FlatPanel({ building, flat }: { building: Building; flat: Flat }) {
       {table && sunny && (
         <>
           <p className="fact">
-            <strong>{hours(sunny.total)}</strong> of direct sun on 21 {MONTHS[month]}: {hours(sunny.morning)} before 11:00, {hours(sunny.midday)} until 16:00, {hours(sunny.evening)} after.
+            <strong>{hours(sunny.total)}</strong> of direct sun on 21 {MONTHS[month]}: {hours(sunny.morning)} before 11:00,{' '}
+            {hours(sunny.midday)} until 16:00, {hours(sunny.evening)} after.
           </p>
-          <MonthBars values={table.months.map((m) => m.total)} current={month} label="Hours of direct sun a day, on the 21st of each month" />
+          <MonthBars
+            values={table.months.map((m) => m.total)}
+            current={month}
+            label="Hours of direct sun a day, on the 21st of each month"
+          />
         </>
       )}
       <p className="note">
-        An hour counts when the sun reaches the middle of at least one living room, bedroom or study window. Clear sky, with this building, its balconies and the buildings nearby in the way.
+        An hour counts when the sun reaches the middle of at least one living room, bedroom or study window. Clear sky, with this
+        building, its balconies and the buildings nearby in the way.
       </p>
     </>
   );

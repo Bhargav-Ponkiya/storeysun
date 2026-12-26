@@ -15,7 +15,10 @@ export function Sales() {
   const { set } = useStore.getState();
 
   useEffect(() => {
-    loadOffers().then((r) => setExpires(r.expires), (e: Error) => setMessage(e.message));
+    loadOffers().then(
+      (r) => setExpires(r.expires),
+      (e: Error) => setMessage(e.message),
+    );
   }, [building]);
 
   const save = async (flat: string, change: Partial<Offer>) => {
@@ -39,7 +42,9 @@ export function Sales() {
       <StageArea />
       <aside className="panel">
         <h1>Play the developer.</h1>
-        <p className="lead">Mark a flat as sold and its blinds come down in the building. After sunset, only flats still for sale are lit.</p>
+        <p className="lead">
+          Mark a flat as sold and its blinds come down in the building. After sunset, only flats still for sale are lit.
+        </p>
         <dl className="totals">
           <div>
             <dt>For sale</dt>
@@ -60,7 +65,8 @@ export function Sales() {
         </dl>
         <p className="note" role="status">
           {message || 'You are changing your own copy. Nobody else sees it.'}
-          {expires && ` Your copy is deleted on ${new Date(expires).toLocaleString('en-GB', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}.`}
+          {expires &&
+            ` Your copy is deleted on ${new Date(expires).toLocaleString('en-GB', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}.`}
           {expires && (
             <button
               type="button"
@@ -88,7 +94,12 @@ export function Sales() {
             {list.map((flat) => {
               const offer = offers[flat.id]!;
               return (
-                <tr key={flat.id} data-on={pointed === flat.id || undefined} onPointerEnter={() => set({ pointed: flat.id })} onPointerLeave={() => set({ pointed: null })}>
+                <tr
+                  key={flat.id}
+                  data-on={pointed === flat.id || undefined}
+                  onPointerEnter={() => set({ pointed: flat.id })}
+                  onPointerLeave={() => set({ pointed: null })}
+                >
                   <th scope="row">
                     {flat.id}
                     <span>
@@ -96,10 +107,20 @@ export function Sales() {
                     </span>
                   </th>
                   <td>
-                    <Price key={offer.price} value={offer.price} label={`Price of ${flat.id}`} save={(price) => save(flat.id, { price })} />
+                    <Price
+                      key={offer.price}
+                      value={offer.price}
+                      label={`Price of ${flat.id}`}
+                      save={(price) => save(flat.id, { price })}
+                    />
                   </td>
                   <td>
-                    <select aria-label={`Status of ${flat.id}`} data-status={offer.status} value={offer.status} onChange={(e) => save(flat.id, { status: e.target.value as Status })}>
+                    <select
+                      aria-label={`Status of ${flat.id}`}
+                      data-status={offer.status}
+                      value={offer.status}
+                      onChange={(e) => save(flat.id, { status: e.target.value as Status })}
+                    >
                       {Object.entries(STATUS).map(([value, label]) => (
                         <option key={value} value={value}>
                           {label}

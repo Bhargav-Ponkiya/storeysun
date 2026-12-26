@@ -19,11 +19,14 @@ export function StageArea() {
   const building = useStore((s) => s.building);
   const minute = useStore((s) => s.minute);
   const [works] = useState(canDraw3D);
-  const [pictures, setPictures] = useState(!works);
+  const [pictures, setPictures] = useState(() => !works || new URLSearchParams(location.search).has('pictures'));
   const [rate, setRate] = useState(() => new URLSearchParams(location.search).has('rate'));
   const stills = (
     <Stills building={building} minute={minute}>
-      <p className="hint">{works ? 'Pictures instead of 3D.' : 'This browser can’t draw 3D, so here are pictures.'} The floor plans, sun hours and search all still work.</p>
+      <p className="hint">
+        {works ? 'Pictures instead of 3D.' : 'This browser can’t draw 3D, so here are pictures.'} The floor plans, sun hours and
+        search all still work.
+      </p>
     </Stills>
   );
   return (

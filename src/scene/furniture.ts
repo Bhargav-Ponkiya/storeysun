@@ -26,7 +26,11 @@ export function furnitureGeometry(flats: Flat[], floor: Floor) {
   };
   const plant = (x: number, z: number) => {
     box(x - 0.17, z - 0.17, 0.34, 0.34, 0.36, CLAY);
-    for (const [dx, dy, dz, s] of [[0, 0.75, 0, 0.32], [0.14, 1.02, 0.08, 0.24], [-0.12, 1, -0.1, 0.22]] as const) {
+    for (const [dx, dy, dz, s] of [
+      [0, 0.75, 0, 0.32],
+      [0.14, 1.02, 0.08, 0.24],
+      [-0.12, 1, -0.1, 0.22],
+    ] as const) {
       const at = new Matrix4().compose(new Vector3(x + dx, y + dy, z + dz), none, new Vector3(s, s, s));
       m.add(new IcosahedronGeometry(1, 1), at, LEAF);
     }
@@ -104,8 +108,20 @@ export function furnitureGeometry(flats: Flat[], floor: Floor) {
   };
   function table(x: number, z: number) {
     box(x, z, 1.6, 0.9, 0.05, OAK, 0.7);
-    for (const [a, b] of [[0.05, 0.05], [1.49, 0.05], [0.05, 0.79], [1.49, 0.79]] as const) box(x + a, z + b, 0.06, 0.06, 0.7, OAK);
-    for (const [a, b] of [[0.25, -0.35], [0.95, -0.35], [0.25, 0.8], [0.95, 0.8]] as const) soft(x + a, z + b, 0.42, 0.42, 0.46, LINEN);
+    for (const [a, b] of [
+      [0.05, 0.05],
+      [1.49, 0.05],
+      [0.05, 0.79],
+      [1.49, 0.79],
+    ] as const)
+      box(x + a, z + b, 0.06, 0.06, 0.7, OAK);
+    for (const [a, b] of [
+      [0.25, -0.35],
+      [0.95, -0.35],
+      [0.25, 0.8],
+      [0.95, 0.8],
+    ] as const)
+      soft(x + a, z + b, 0.42, 0.42, 0.46, LINEN);
   }
   for (const flat of flats) for (const room of flat.rooms) rooms[room.kind]?.(room);
   return m.build();

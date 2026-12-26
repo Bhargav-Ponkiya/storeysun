@@ -185,7 +185,10 @@ function Daylight() {
       target.set(building.centre[0], 8, building.centre[1]);
       reach = 78;
     }
-    lamp.position.set(...sun.direction).multiplyScalar(220).add(target);
+    lamp.position
+      .set(...sun.direction)
+      .multiplyScalar(220)
+      .add(target);
     lamp.color.copy(look.sun);
     lamp.intensity = look.sunStrength * (inside ? 1.5 : 1.15);
     lamp.shadow.normalBias = reach > 40 ? 0.12 : 0.02;
@@ -203,7 +206,15 @@ function Daylight() {
       <mesh material={sky} scale={900} renderOrder={-1} raycast={() => null} frustumCulled={false}>
         <sphereGeometry args={[1, 32, 20]} />
       </mesh>
-      <directionalLight ref={light} castShadow shadow-mapSize={[size, size]} shadow-camera-near={1} shadow-camera-far={460} shadow-bias={-0.0003} shadow-radius={2.5} />
+      <directionalLight
+        ref={light}
+        castShadow
+        shadow-mapSize={[size, size]}
+        shadow-camera-near={1}
+        shadow-camera-far={460}
+        shadow-bias={-0.0003}
+        shadow-radius={2.5}
+      />
       <hemisphereLight args={['#f3efe9', '#d8b591', look.skyStrength * (inside ? 0.8 : 0.45)]} />
     </>
   );
@@ -229,15 +240,35 @@ const glass = new MeshStandardMaterial({
   depthWrite: false,
   envMapIntensity: 1.7,
 });
-const clearGlass = new MeshStandardMaterial({ color: '#cfe0e4', roughness: 0.05, transparent: true, opacity: 0.12, depthWrite: false });
+const clearGlass = new MeshStandardMaterial({
+  color: '#cfe0e4',
+  roughness: 0.05,
+  transparent: true,
+  opacity: 0.12,
+  depthWrite: false,
+});
 
-function FloorMesh({ building, floor, open }: { building: Building; floor: Floor; open: 'closed' | 'cut' | 'above' | 'look-out' }) {
+function FloorMesh({
+  building,
+  floor,
+  open,
+}: {
+  building: Building;
+  floor: Floor;
+  open: 'closed' | 'cut' | 'above' | 'look-out';
+}) {
   const whole = useDispose(() => floorGeometry(building, floor), [building, floor]);
   const panes = useDispose(() => glassGeometry(floor), [floor]);
   if (open === 'above') return <mesh geometry={whole} material={shadowOnly} castShadow raycast={() => null} />;
   return (
     <>
-      <mesh geometry={whole} material={open === 'cut' ? shadowOnly : solid} castShadow receiveShadow={open !== 'cut'} raycast={() => null} />
+      <mesh
+        geometry={whole}
+        material={open === 'cut' ? shadowOnly : solid}
+        castShadow
+        receiveShadow={open !== 'cut'}
+        raycast={() => null}
+      />
       {open !== 'cut' && <mesh geometry={panes} material={open === 'look-out' ? clearGlass : glass} raycast={() => null} />}
       {open === 'cut' && <OpenFloor building={building} floor={floor} />}
       {(open === 'cut' || open === 'look-out') && <Finish floor={floor} />}
@@ -275,7 +306,14 @@ function Finish({ floor }: { floor: Floor }) {
 }
 
 function Furniture({ building, floor }: { building: Building; floor: Floor }) {
-  const geometry = useDispose(() => furnitureGeometry(building.flats.filter((f) => f.floor === floor.number), floor), [building, floor]);
+  const geometry = useDispose(
+    () =>
+      furnitureGeometry(
+        building.flats.filter((f) => f.floor === floor.number),
+        floor,
+      ),
+    [building, floor],
+  );
   return <mesh geometry={geometry} material={solid} castShadow receiveShadow raycast={() => null} />;
 }
 
@@ -290,7 +328,10 @@ function Blinds({ building }: { building: Building }) {
   const blinds = useRef<InstancedMesh>(null);
   const lamps = useRef<InstancedMesh>(null);
   const windows = useMemo(
-    () => building.flats.flatMap((flat) => flat.rooms.flatMap((r) => r.windows.map((w) => ({ flat, w, base: floorOf(building, flat).base })))),
+    () =>
+      building.flats.flatMap((flat) =>
+        flat.rooms.flatMap((r) => r.windows.map((w) => ({ flat, w, base: floorOf(building, flat).base }))),
+      ),
     [building],
   );
   const shown = useRef<number[]>([]);
@@ -324,7 +365,11 @@ function Blinds({ building }: { building: Building }) {
       const place = (depth: number, centre: number, scale: number) => {
         const x = w.axis === 'x' ? along : w.line + facing[0] * depth;
         const z = w.axis === 'x' ? w.line + facing[1] * depth : along;
-        return matrix.compose(new Vector3(x, base + centre, z), turn, hidden || scale === 0 ? none : new Vector3(w.to - w.from, scale, 1));
+        return matrix.compose(
+          new Vector3(x, base + centre, z),
+          turn,
+          hidden || scale === 0 ? none : new Vector3(w.to - w.from, scale, 1),
+        );
       };
       blinds.current!.setMatrixAt(i, place(0.075, w.top - (height * next) / 2, height * next));
       lamps.current!.setMatrixAt(i, place(-0.03, (w.sill + w.top) / 2, status === 'sold' || night === 0 ? 0 : height));
@@ -336,11 +381,25 @@ function Blinds({ building }: { building: Building }) {
 
   return (
     <>
-      <instancedMesh key={`b${windows.length}`} ref={blinds} args={[undefined, undefined, windows.length]} frustumCulled={false} raycast={() => null} receiveShadow>
+      <instancedMesh
+        key={`b${windows.length}`}
+        ref={blinds}
+        args={[undefined, undefined, windows.length]}
+        frustumCulled={false}
+        raycast={() => null}
+        receiveShadow
+      >
         <boxGeometry args={[1, 1, 0.02]} />
         <meshStandardMaterial color="#e2dccf" roughness={0.95} />
       </instancedMesh>
-      <instancedMesh key={`l${windows.length}`} ref={lamps} args={[undefined, undefined, windows.length]} frustumCulled={false} raycast={() => null} visible={night > 0}>
+      <instancedMesh
+        key={`l${windows.length}`}
+        ref={lamps}
+        args={[undefined, undefined, windows.length]}
+        frustumCulled={false}
+        raycast={() => null}
+        visible={night > 0}
+      >
         <boxGeometry args={[1, 1, 0.01]} />
         <meshBasicMaterial color="#ffcf8a" transparent opacity={night * 0.9} />
       </instancedMesh>
@@ -379,7 +438,8 @@ function Flats({ building }: { building: Building }) {
             onClick: (e: { stopPropagation(): void; clientX: number; clientY: number }) => {
               e.stopPropagation();
               // A drag that ends on a flat turns the building; it does not open the flat.
-              if (Math.hypot(e.clientX - down.current[0]!, e.clientY - down.current[1]!) < 6) open({ kind: 'flat', flat: flat.id });
+              if (Math.hypot(e.clientX - down.current[0]!, e.clientY - down.current[1]!) < 6)
+                open({ kind: 'flat', flat: flat.id });
             },
           }}
         />
@@ -427,7 +487,15 @@ function Beams({ building }: { building: Building }) {
   if (!flat) return null;
   return (
     <mesh geometry={geometry} raycast={() => null} frustumCulled={false}>
-      <meshBasicMaterial color={skyLook(sun.altitude).sun} vertexColors transparent opacity={0.13} blending={AdditiveBlending} side={DoubleSide} depthWrite={false} />
+      <meshBasicMaterial
+        color={skyLook(sun.altitude).sun}
+        vertexColors
+        transparent
+        opacity={0.13}
+        blending={AdditiveBlending}
+        side={DoubleSide}
+        depthWrite={false}
+      />
     </mesh>
   );
 }
@@ -608,7 +676,17 @@ function World() {
   const view = useStore((s) => s.view);
   const opened = floorNumber(building, view);
   const state = (n: number) =>
-    opened === undefined ? 'closed' : view.kind === 'window' ? (n === opened ? 'look-out' : 'closed') : n > opened ? 'above' : n === opened ? 'cut' : 'closed';
+    opened === undefined
+      ? 'closed'
+      : view.kind === 'window'
+        ? n === opened
+          ? 'look-out'
+          : 'closed'
+        : n > opened
+          ? 'above'
+          : n === opened
+            ? 'cut'
+            : 'closed';
   return (
     <>
       <Daylight />
@@ -636,7 +714,10 @@ function FrameRate({ report }: { report: (text: string) => void }) {
     list.push(now);
     while (now - list[0]! > 3000) list.shift();
     if (list.length % 15 === 0 && list.length > 1) {
-      const gaps = list.slice(1).map((t, i) => t - list[i]!).sort((a, b) => a - b);
+      const gaps = list
+        .slice(1)
+        .map((t, i) => t - list[i]!)
+        .sort((a, b) => a - b);
       const average = 1000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length);
       const slow = 1000 / gaps[Math.floor(gaps.length * 0.95)]!;
       report(`${average.toFixed(0)} frames a second (slowest 5%: ${slow.toFixed(0)})`);

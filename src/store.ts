@@ -87,8 +87,7 @@ export const floorNumber = (building: Building, view: View) =>
   view.kind === 'floor' ? view.floor : flatOf(building, view)?.floor;
 
 export const dateOf = (day: number) => fromDayOfYear(YEAR, day);
-export const daylightOf = (building: Building, day: number) =>
-  daylight(dateOf(day), building.place) ?? { rise: 0, set: 1439 };
+export const daylightOf = (building: Building, day: number) => daylight(dateOf(day), building.place) ?? { rise: 0, set: 1439 };
 
 let worker: Worker | undefined;
 /** Works out the hours of sun for every flat, away from the main thread so the picture never stutters. */
