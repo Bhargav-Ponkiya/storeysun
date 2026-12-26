@@ -522,7 +522,7 @@ function shotFor(building: Building, view: View, aspect: number): Shot {
   );
   const clear = shots.find(({ position }) => {
     const back = middle.clone().sub(position);
-    const [x, y, z] = position;
+    const { x, y, z } = position;
     return !building.data.surroundings.blocks.some((b) => {
       const box: Box = [b[0] - 3, 0, b[1] - 3, b[0] + b[2] + 3, b[4] + 3, b[1] + b[3] + 3];
       const within = x > box[0] && x < box[3] && y < box[4] && z > box[2] && z < box[5];
