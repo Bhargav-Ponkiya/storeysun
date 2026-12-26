@@ -6,4 +6,5 @@ worker-configuration.d.ts
 package-lock.json
 data
 test/searches.json
+test/searches-new.json
 src/style.css

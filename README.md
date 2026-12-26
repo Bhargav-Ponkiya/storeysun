@@ -2,6 +2,8 @@
 
 **See the sun in a flat before you choose it.** Open a building in 3D, pick a flat, and watch the light cross its rooms at any hour of any day.
 
+**[Open Storeysun](https://storeysun.bhargavp.workers.dev)**: no account needed.
+
 ![Varanda House in the late afternoon](docs/building.png)
 
 A flat floor plan doesn't tell you how much sun a home gets. Storeysun works it out from the real position of the sun, the balcony above and the buildings nearby.
@@ -32,16 +34,18 @@ React, TypeScript, React Three Fiber, Hono, Cloudflare Workers and D1.
 
 All on 2026-12-26.
 
-| What                                                                             | Result                                                                 |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Sun position against NASA JPL Horizons: 56 positions, 8 cities, both hemispheres | Largest gap 0.008 degrees                                              |
-| Hours of sun for all 39 flats, 12 months                                         | About 40 ms in Node on a laptop                                        |
-| First visit, phone screen, simulated 4G (9 Mbit/s), processor slowed 4 times     | 0.67 MB. Usable in 2.6 s, 3D in 4.3 s                                  |
-| First visit, simulated slow 4G (1.6 Mbit/s), processor slowed 4 times            | 0.75 MB. Usable in 2.8 s, 3D in 6.8 s                                  |
-| Playing the day at phone size, processor slowed 4 times                          | 40 frames a second (slowest 5%: 32 for the building, 26 inside a flat) |
-| 30 test searches with the plain word reader, which was written with them in mind | 30 of 30 give the expected filters. No invented flats                  |
+| What                                                                             | Result                                                                                                         |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Sun position against NASA JPL Horizons: 56 positions, 8 cities, both hemispheres | Largest gap 0.008 degrees                                                                                      |
+| Hours of sun for all 39 flats, 12 months                                         | About 40 ms in Node on a laptop                                                                                |
+| First visit, phone screen, simulated 4G (9 Mbit/s), processor slowed 4 times     | 0.64 to 0.67 MB. Usable in 2.6 to 6.6 s, 3D in 4.3 to 9.2 s                                                    |
+| First visit, simulated slow 4G (1.6 Mbit/s), processor slowed 4 times            | 0.70 to 0.75 MB. Usable in 2.8 to 4.9 s, 3D in 6.8 to 10.8 s                                                   |
+| Playing the day at phone size, processor slowed 4 times                          | 25 to 40 frames a second for the building, 21 to 40 inside a flat. The slowest 5%: 10 to 32                    |
+| 30 test searches with the live AI model                                          | 28 of 30 give exactly the expected filters. No invented flats. It was 23 before its instructions were improved |
+| 10 other searches, written before that change was tried and run once             | 9 of 10. No invented flats                                                                                     |
+| The same 30 with the plain word reader, which was written with them in mind      | 30 of 30. No invented flats                                                                                    |
 
-Speed is the middle of 3 visits to a local copy (`npm run measure`) on a laptop with Intel UHD graphics, on battery. **It has not been measured on a real phone yet.** Open the site with `?rate` to see the frame rate on yours. The searches have not been scored with the live AI model yet (`npm run eval:search <address>`).
+Each speed is the middle of 3 visits (`npm run measure`) on a laptop with Intel UHD graphics, on battery. The ranges cover 6 rounds on a local copy: the best came first, and later the same laptop ran slower. One round on the live site gave 5.3 to 6.0 s until usable and 20 to 25 frames a second, which misses the targets of 5 s and 30 frames. **It has not been measured on a real phone yet.** Open [the site with `?rate`](https://storeysun.bhargavp.workers.dev/?rate) to see the frame rate on yours. To score the search again: `npm run eval:search <address>`.
 
 ## Limits
 

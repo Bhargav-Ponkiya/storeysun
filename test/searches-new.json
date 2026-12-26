@@ -1,0 +1,12 @@
+[
+  ["two bed flat facing east, under 800k",{"minBedrooms":2,"maxBedrooms":2,"facing":"east","maxPrice":800000}],
+  ["south facing, at least 5 hours of sun",{"facing":"south","minSunHours":5}],
+  ["lunch in the sun, three bedrooms",{"minBedrooms":3,"maxBedrooms":3,"sunTime":"midday"}],
+  ["no higher than floor 6, one bedroom",{"minBedrooms":1,"maxBedrooms":1,"maxFloor":6}],
+  ["no more than 750k, morning light",{"maxPrice":750000,"sunTime":"morning"}],
+  ["at least 90 square metres above floor 7",{"minArea":90,"minFloor":8}],
+  ["highest two bedroom",{"minBedrooms":2,"maxBedrooms":2,"sort":"height"}],
+  ["north facing and cheapest",{"facing":"north","sort":"price"}],
+  ["from 500k to 800k with sunset views",{"minPrice":500000,"maxPrice":800000,"sunTime":"evening"}],
+  ["do you have parking?",{}]
+]

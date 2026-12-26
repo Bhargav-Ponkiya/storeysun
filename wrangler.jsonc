@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "storeysun",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "7723ac06-12a4-432b-9fb9-a6a06c10436d",
       "migrations_dir": "migrations",
     },
   ],

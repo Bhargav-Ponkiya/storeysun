@@ -1,5 +1,5 @@
 // Sends the 30 test searches to a running copy with AI and compares the filters with the expected ones.
-// node scripts/eval-search.mjs https://storeysun.bhargavp.workers.dev
+// node scripts/eval-search.mjs https://storeysun.bhargavp.workers.dev [test/searches-new.json]
 import { readFileSync } from 'node:fs';
 import { buildBuilding } from '../src/building/plan.ts';
 import { applyFilters, NO_FILTERS } from '../src/search/filters.ts';
@@ -10,7 +10,7 @@ const building = buildBuilding(JSON.parse(readFileSync('data/varanda-house.json'
 const sun = sunTable(building);
 const facts = building.flats.map((f) => ({ ...f, price: f.listPrice, status: f.listStatus, sun: sun[f.id].average }));
 const real = new Set(facts.map((f) => f.id));
-const searches = JSON.parse(readFileSync('test/searches.json', 'utf8'));
+const searches = JSON.parse(readFileSync(process.argv[3] ?? 'test/searches.json', 'utf8'));
 let same = 0;
 let byAi = 0;
 let invented = 0;
