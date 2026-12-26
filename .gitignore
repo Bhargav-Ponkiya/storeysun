@@ -8,3 +8,4 @@ node_modules/
 dist/
 test-results/
 *.log
+worker-configuration.d.ts

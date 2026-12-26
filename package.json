@@ -8,12 +8,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "npm run db:local && vite",
+    "dev": "npm run db:local && node scripts/dev.mjs",
     "build": "vite build",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "wrangler types && tsc -p tsconfig.json",
     "test": "vitest run",
     "db:seed": "node scripts/seed.ts",
-    "db:local": "npm run db:seed && wrangler d1 migrations apply storeysun --local && wrangler d1 execute storeysun --local --file .generated/seed.sql"
+    "db:local": "npm run db:seed && wrangler d1 migrations apply storeysun --local && wrangler d1 execute storeysun --local --file .generated/seed.sql",
+    "start": "npm run build && npm run db:local && wrangler dev --local --port 8790"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
@@ -25,7 +26,6 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.2.3",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
