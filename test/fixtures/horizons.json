@@ -1,0 +1,510 @@
+{
+ "source": "NASA JPL Horizons, https://ssd.jpl.nasa.gov/api/horizons.api, target Sun, quantity 4 (apparent azimuth and elevation), airless",
+ "fetched": "2026-12-26",
+ "rows": [
+  {
+   "city": "Lisbon",
+   "lat": 38.72,
+   "lon": -9.14,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 112.945204,
+   "altitude": 25.793378
+  },
+  {
+   "city": "Lisbon",
+   "lat": 38.72,
+   "lon": -9.14,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 34.356503,
+   "altitude": -19.54496
+  },
+  {
+   "city": "Lisbon",
+   "lat": 38.72,
+   "lon": -9.14,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 149.103653,
+   "altitude": 72.673518
+  },
+  {
+   "city": "Lisbon",
+   "lat": 38.72,
+   "lon": -9.14,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 244.381327,
+   "altitude": 27.973365
+  },
+  {
+   "city": "Lisbon",
+   "lat": 38.72,
+   "lon": -9.14,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 99.363072,
+   "altitude": -13.598118
+  },
+  {
+   "city": "Lisbon",
+   "lat": 38.72,
+   "lon": -9.14,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 186.560592,
+   "altitude": 27.557645
+  },
+  {
+   "city": "Lisbon",
+   "lat": 38.72,
+   "lon": -9.14,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 272.277527,
+   "altitude": -42.266363
+  },
+  {
+   "city": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 264.943407,
+   "altitude": -6.328924
+  },
+  {
+   "city": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 350.088024,
+   "altitude": 28.098873
+  },
+  {
+   "city": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 254.903853,
+   "altitude": -56.513818
+  },
+  {
+   "city": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 140.59506,
+   "altitude": -44.582159
+  },
+  {
+   "city": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 276.20346,
+   "altitude": 33.831396
+  },
+  {
+   "city": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 199.995231,
+   "altitude": -26.054845
+  },
+  {
+   "city": "Melbourne",
+   "lat": -37.81,
+   "lon": 144.96,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 103.264328,
+   "altitude": 22.000445
+  },
+  {
+   "city": "Ahmedabad",
+   "lat": 23.03,
+   "lon": 72.58,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 230.786821,
+   "altitude": 55.946583
+  },
+  {
+   "city": "Ahmedabad",
+   "lat": 23.03,
+   "lon": 72.58,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 76.084283,
+   "altitude": 32.740172
+  },
+  {
+   "city": "Ahmedabad",
+   "lat": 23.03,
+   "lon": 72.58,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 286.332797,
+   "altitude": 24.502512
+  },
+  {
+   "city": "Ahmedabad",
+   "lat": 23.03,
+   "lon": 72.58,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 290.739469,
+   "altitude": -40.30417
+  },
+  {
+   "city": "Ahmedabad",
+   "lat": 23.03,
+   "lon": 72.58,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 160.185734,
+   "altitude": 49.146768
+  },
+  {
+   "city": "Ahmedabad",
+   "lat": 23.03,
+   "lon": 72.58,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 247.586383,
+   "altitude": -7.29821
+  },
+  {
+   "city": "Ahmedabad",
+   "lat": 23.03,
+   "lon": 72.58,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 96.509309,
+   "altitude": -64.293699
+  },
+  {
+   "city": "Dubai",
+   "lat": 25.2,
+   "lon": 55.27,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 199.068505,
+   "altitude": 63.431579
+  },
+  {
+   "city": "Dubai",
+   "lat": 25.2,
+   "lon": 55.27,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 72.032567,
+   "altitude": 18.127797
+  },
+  {
+   "city": "Dubai",
+   "lat": 25.2,
+   "lon": 55.27,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 280.191218,
+   "altitude": 40.367114
+  },
+  {
+   "city": "Dubai",
+   "lat": 25.2,
+   "lon": 55.27,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 282.087968,
+   "altitude": -24.546086
+  },
+  {
+   "city": "Dubai",
+   "lat": 25.2,
+   "lon": 55.27,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 140.616669,
+   "altitude": 39.379274
+  },
+  {
+   "city": "Dubai",
+   "lat": 25.2,
+   "lon": 55.27,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 240.568922,
+   "altitude": 5.988745
+  },
+  {
+   "city": "Dubai",
+   "lat": 25.2,
+   "lon": 55.27,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 81.999825,
+   "altitude": -80.088479
+  },
+  {
+   "city": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 269.048671,
+   "altitude": 33.00402
+  },
+  {
+   "city": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 51.659373,
+   "altitude": 52.2163
+  },
+  {
+   "city": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 294.270484,
+   "altitude": -11.747113
+  },
+  {
+   "city": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 274.030954,
+   "altitude": -75.736347
+  },
+  {
+   "city": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 225.567336,
+   "altitude": 65.440364
+  },
+  {
+   "city": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 244.151476,
+   "altitude": -27.275955
+  },
+  {
+   "city": "Singapore",
+   "lat": 1.29,
+   "lon": 103.85,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 116.138953,
+   "altitude": -28.520229
+  },
+  {
+   "city": "Reykjavik",
+   "lat": 64.15,
+   "lon": -21.94,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 109.274487,
+   "altitude": 8.979763
+  },
+  {
+   "city": "Reykjavik",
+   "lat": 64.15,
+   "lon": -21.94,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 20.670993,
+   "altitude": -0.649798
+  },
+  {
+   "city": "Reykjavik",
+   "lat": 64.15,
+   "lon": -21.94,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 149.35518,
+   "altitude": 46.702878
+  },
+  {
+   "city": "Reykjavik",
+   "lat": 64.15,
+   "lon": -21.94,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 222.896543,
+   "altitude": 19.26905
+  },
+  {
+   "city": "Reykjavik",
+   "lat": 64.15,
+   "lon": -21.94,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 80.860066,
+   "altitude": -21.836476
+  },
+  {
+   "city": "Reykjavik",
+   "lat": 64.15,
+   "lon": -21.94,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 174.068779,
+   "altitude": 2.264797
+  },
+  {
+   "city": "Reykjavik",
+   "lat": 64.15,
+   "lon": -21.94,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 280.489011,
+   "altitude": -31.163245
+  },
+  {
+   "city": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 44.233914,
+   "altitude": 46.929926
+  },
+  {
+   "city": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 83.196984,
+   "altitude": -34.596828
+  },
+  {
+   "city": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 340.896695,
+   "altitude": 30.148111
+  },
+  {
+   "city": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 275.209861,
+   "altitude": 8.145834
+  },
+  {
+   "city": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 91.19716,
+   "altitude": 27.188324
+  },
+  {
+   "city": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 280.508776,
+   "altitude": 58.637358
+  },
+  {
+   "city": "Cape Town",
+   "lat": -33.92,
+   "lon": 18.42,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 207.109475,
+   "altitude": -27.486633
+  },
+  {
+   "city": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "utc": "2026-03-20T09:00:00Z",
+   "printed": "2026-Mar-20 09:00:00.000",
+   "azimuth": 68.766393,
+   "altitude": -22.963306
+  },
+  {
+   "city": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "utc": "2026-06-21T03:00:00Z",
+   "printed": "2026-Jun-21 03:00:00.000",
+   "azimuth": 331.266034,
+   "altitude": -20.258702
+  },
+  {
+   "city": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "utc": "2026-06-21T12:00:00Z",
+   "printed": "2026-Jun-21 12:00:00.000",
+   "azimuth": 80.922918,
+   "altitude": 26.466178
+  },
+  {
+   "city": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "utc": "2026-09-23T16:00:00Z",
+   "printed": "2026-Sep-23 16:00:00.000",
+   "azimuth": 161.91188,
+   "altitude": 47.582378
+  },
+  {
+   "city": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "utc": "2026-11-05T06:00:00Z",
+   "printed": "2026-Nov-05 06:00:00.000",
+   "azimuth": 40.688536,
+   "altitude": -59.512186
+  },
+  {
+   "city": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "utc": "2026-12-21T13:00:00Z",
+   "printed": "2026-Dec-21 13:00:00.000",
+   "azimuth": 128.112632,
+   "altitude": 5.946403
+  },
+  {
+   "city": "New York",
+   "lat": 40.71,
+   "lon": -74.01,
+   "utc": "2026-12-21T21:00:00Z",
+   "printed": "2026-Dec-21 21:00:00.000",
+   "azimuth": 233.893127,
+   "altitude": 4.195946
+  }
+ ]
+}

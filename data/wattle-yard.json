@@ -1,0 +1,81 @@
+{
+  "id": "wattle-yard",
+  "name": "Wattle Yard",
+  "city": "Melbourne",
+  "country": "Australia",
+  "about": "An invented building of 5 floors and 8 homes. South of the equator, the midday sun comes from the north.",
+  "latitude": -37.81,
+  "longitude": 144.96,
+  "timeZone": "Australia/Melbourne",
+  "bearing": -8,
+  "currency": "AUD",
+  "storeyHeight": 3,
+  "groundHeight": 3.8,
+  "colours": { "wall": "#7f9489", "slab": "#e6e2d8", "frame": "#26322f" },
+  "layouts": {
+    "ground": {
+      "plate": [[0, 0, 22, 11]],
+      "core": [9, 5.4, 4, 5.6],
+      "units": [
+        {
+          "key": "",
+          "rooms": [
+            { "name": "Bike workshop", "kind": "shop", "rect": [0, 0, 9, 11], "windows": [["n", 0.8, 7.4, 0, 3], ["w", 1, 4, 0, 3]] },
+            { "name": "Lobby", "kind": "lobby", "rect": [9, 0, 4, 5.4], "windows": [["n", 0.6, 2.8, 0, 3]], "doors": [["s", 1.4, 1.2]] },
+            { "name": "Bakery", "kind": "shop", "rect": [13, 0, 9, 11], "windows": [["n", 0.8, 7.4, 0, 3], ["e", 1, 4, 0, 3]] }
+          ]
+        }
+      ],
+      "balconies": []
+    },
+    "typical": {
+      "plate": [[0, 0, 22, 11]],
+      "core": [9, 5.4, 4, 5.6],
+      "units": [
+        {
+          "key": "A",
+          "rooms": [
+            { "name": "Living room and kitchen", "kind": "living", "rect": [0, 0, 7, 5.4], "windows": [["n", 0.8, 5.2], ["w", 1.6, 1.8, 0.5]], "doors": [["s", 4.6, 1.1]] },
+            { "name": "Bedroom 2", "kind": "bed", "rect": [7, 0, 4, 5.4], "windows": [["n", 1, 1.9, 0.3]], "doors": [["s", 0.7, 0.9]] },
+            { "name": "Hall", "kind": "hall", "rect": [3.4, 5.4, 5.6, 1.8], "doors": [["e", 0.4, 1]] },
+            { "name": "Main bedroom", "kind": "bed", "rect": [0, 5.4, 3.4, 5.6], "windows": [["w", 1.6, 1.9, 0.3], ["s", 0.8, 1.7, 0.5]], "doors": [["e", 0.5, 0.9]] },
+            { "name": "Study", "kind": "study", "rect": [3.4, 7.2, 2.4, 3.8], "windows": [["s", 0.5, 1.4, 0.5]], "doors": [["n", 0.8, 0.9]] },
+            { "name": "Bathroom", "kind": "bath", "rect": [5.8, 7.2, 3.2, 3.8], "windows": [["s", 1, 0.9, 1.2]], "doors": [["n", 0.6, 0.8]] }
+          ]
+        },
+        {
+          "key": "B",
+          "rooms": [
+            { "name": "Living room and kitchen", "kind": "living", "rect": [15, 0, 7, 5.4], "windows": [["n", 1, 5.2], ["e", 1.6, 1.8, 0.5]], "doors": [["s", 1.3, 1.1]] },
+            { "name": "Bedroom 2", "kind": "bed", "rect": [11, 0, 4, 5.4], "windows": [["n", 1, 1.9, 0.3]], "doors": [["s", 2.4, 0.9]] },
+            { "name": "Hall", "kind": "hall", "rect": [13, 5.4, 5.6, 1.8], "doors": [["w", 0.4, 1]] },
+            { "name": "Main bedroom", "kind": "bed", "rect": [18.6, 5.4, 3.4, 5.6], "windows": [["e", 1.6, 1.9, 0.3], ["s", 0.8, 1.7, 0.5]], "doors": [["w", 0.5, 0.9]] },
+            { "name": "Study", "kind": "study", "rect": [16.2, 7.2, 2.4, 3.8], "windows": [["s", 0.5, 1.4, 0.5]], "doors": [["n", 0.8, 0.9]] },
+            { "name": "Bathroom", "kind": "bath", "rect": [13, 7.2, 3.2, 3.8], "windows": [["s", 1, 0.9, 1.2]], "doors": [["n", 1.8, 0.8]] }
+          ]
+        }
+      ],
+      "balconies": [[0.6, -1.8, 5.8, 1.8], [15.6, -1.8, 5.8, 1.8]]
+    }
+  },
+  "floors": ["ground", "typical", "typical", "typical", "typical"],
+  "prices": { "typical": { "A": 890000, "B": 865000 }, "perFloor": 24000 },
+  "sold": ["2B", "4A"],
+  "reserved": ["3B"],
+  "surroundings": {
+    "blocks": [
+      [-34, -2, 20, 16, 8],
+      [36, -4, 18, 18, 11],
+      [-6, -36, 30, 14, 15],
+      [-44, -38, 24, 18, 9],
+      [36, -40, 22, 20, 21],
+      [-30, 30, 26, 16, 10],
+      [6, 32, 24, 14, 8],
+      [44, 28, 20, 20, 13],
+      [-74, -10, 22, 26, 12],
+      [74, -20, 20, 30, 16]
+    ],
+    "trees": [[-6, -13, 7], [3, -14, 6], [12, -13, 8], [21, -14, 6.5], [29, -13, 7], [-9, 5, 6], [30, 8, 7], [4, 21, 6], [18, 22, 7]],
+    "far": { "seed": 21, "count": 200, "from": 110, "to": 400, "low": 5, "high": 14 }
+  }
+}
