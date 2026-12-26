@@ -30,7 +30,18 @@ React, TypeScript, React Three Fiber, Hono, Cloudflare Workers and D1.
 
 ## Measured
 
-MEASURED
+All on 2026-12-26.
+
+| What                                                                             | Result                                                                 |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Sun position against NASA JPL Horizons: 56 positions, 8 cities, both hemispheres | Largest gap 0.008 degrees                                              |
+| Hours of sun for all 39 flats, 12 months                                         | About 40 ms in Node on a laptop                                        |
+| First visit, phone screen, simulated 4G (9 Mbit/s), processor slowed 4 times     | 0.67 MB. Usable in 2.6 s, 3D in 4.3 s                                  |
+| First visit, simulated slow 4G (1.6 Mbit/s), processor slowed 4 times            | 0.75 MB. Usable in 2.8 s, 3D in 6.8 s                                  |
+| Playing the day at phone size, processor slowed 4 times                          | 40 frames a second (slowest 5%: 32 for the building, 26 inside a flat) |
+| 30 test searches with the plain word reader, which was written with them in mind | 30 of 30 give the expected filters. No invented flats                  |
+
+Speed is the middle of 3 visits to a local copy (`npm run measure`) on a laptop with Intel UHD graphics, on battery. **It has not been measured on a real phone yet.** Open the site with `?rate` to see the frame rate on yours. The searches have not been scored with the live AI model yet (`npm run eval:search <address>`).
 
 ## Limits
 

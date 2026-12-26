@@ -20,7 +20,8 @@
     "stills": "node scripts/stills.mjs",
     "measure": "node scripts/measure.mjs",
     "deploy": "node scripts/deploy.mjs",
-    "start": "npm run build && npm run db:local && wrangler dev --local --port 8790"
+    "start": "npm run build && npm run db:local && wrangler dev --local --port 8790",
+    "eval:search": "node scripts/eval-search.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
