@@ -9,15 +9,22 @@ const CUT_FACE = '#2a535e';
 const OUTER = 0.2;
 const INNER = 0.08;
 
+/** Several whole floors as one shape, so they cost one draw call. */
+export function floorsGeometry(building: Building, floors: Floor[]) {
+  const m = new Mesher();
+  for (const floor of floors) addFloor(m, building, floor);
+  return m.build();
+}
+export const cutGeometry = (building: Building, floor: Floor) => addFloor(new Mesher(), building, floor, CUT).build();
+
 /**
  * One floor: slab, walls, window frames and balconies. With `cut`, everything above that height is left out and
  * the cut walls get a dark top, as on an architect's plan.
  */
-export function floorGeometry(building: Building, floor: Floor, cut?: number) {
+function addFloor(m: Mesher, building: Building, floor: Floor, cut?: number): Mesher {
   const { wall, slab, frame } = building.data.colours;
   const y0 = floor.base;
   const limit = cut === undefined ? Infinity : y0 + cut;
-  const m = new Mesher();
   const box = (x0: number, a: number, z0: number, x1: number, b: number, z1: number, hex: string) =>
     m.box(x0, a, z0, x1, Math.min(b, limit), z1, hex);
 
@@ -124,12 +131,12 @@ export function floorGeometry(building: Building, floor: Floor, cut?: number) {
       }
     }
   }
-  return m.build();
+  return m;
 }
 
-export function glassGeometry(floor: Floor, cut?: number) {
+export function glassGeometry(floors: Floor[], cut?: number) {
   const m = new Mesher();
-  for (const w of floor.windows) {
+  for (const [floor, w] of floors.flatMap((f) => f.windows.map((v) => [f, v] as const))) {
     const top = cut === undefined ? w.top : Math.min(w.top, cut);
     const [a, b] = [floor.base + w.sill, floor.base + top];
     if (w.axis === 'x') m.box(w.from, a, w.line - 0.01, w.to, b, w.line + 0.01, '#ffffff');

@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
+import type { Building } from '../building/plan.ts';
 import { sunNow } from '../scene/light.ts';
 import { dateOf, daylightOf, playDay, stopPlaying, useStore } from '../store.ts';
 import { dayOfYear, formatTime, MONTHS } from '../sun/clock.ts';
@@ -19,12 +20,6 @@ export function TimeRail() {
   const minute = useStore((s) => s.minute);
   const playing = useStore((s) => s.playing);
   const { rise, set } = daylightOf(building, day);
-  const curve = useMemo(() => {
-    const points: string[] = [];
-    for (let m = 0; m <= 1440; m += 10)
-      points.push(`${m},${(TOP - Math.max(-12, sunNow(building, day, m).altitude) * RISE).toFixed(1)}`);
-    return points.join(' ');
-  }, [building, day]);
   const sun = sunNow(building, day, minute);
   const date = dateOf(day);
   const change = (value: number) => {
@@ -54,16 +49,7 @@ export function TimeRail() {
         </p>
       </div>
       <div className="day">
-        <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <clipPath id="up">
-              <rect x="0" y="0" width="1440" height={TOP} />
-            </clipPath>
-          </defs>
-          <polygon points={`0,${TOP} ${curve} 1440,${TOP}`} clipPath="url(#up)" className="light" />
-          <polyline points={curve} />
-          <line x1="0" x2="1440" y1={TOP} y2={TOP} />
-        </svg>
+        <Curve building={building} day={day} />
         <span
           className="sun"
           style={{ left: `${(minute / 1440) * 100}%`, top: `${y}%` }}
@@ -86,29 +72,57 @@ export function TimeRail() {
           {formatTime(set)}
         </span>
       </div>
-      <div className="year">
-        <label>
-          <span>Date</span>
-          <input
-            type="range"
-            min={1}
-            max={365}
-            value={day}
-            onChange={(e) => useStore.setState({ day: Number(e.target.value) })}
-            aria-valuetext={`${date.day} ${MONTHS[date.month - 1]}`}
-          />
-        </label>
-        <div>
-          {MARKS.map(([label, month, d]) => {
-            const n = dayOfYear({ year: YEAR, month, day: d });
-            return (
-              <button key={label} type="button" aria-pressed={n === day} onClick={() => useStore.setState({ day: n })}>
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <Year day={day} />
     </section>
   );
 }
+
+const Curve = memo(function Curve({ building, day }: { building: Building; day: number }) {
+  const curve = useMemo(() => {
+    const points: string[] = [];
+    for (let m = 0; m <= 1440; m += 10)
+      points.push(`${m},${(TOP - Math.max(-12, sunNow(building, day, m).altitude) * RISE).toFixed(1)}`);
+    return points.join(' ');
+  }, [building, day]);
+  return (
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="up">
+          <rect x="0" y="0" width="1440" height={TOP} />
+        </clipPath>
+      </defs>
+      <polygon points={`0,${TOP} ${curve} 1440,${TOP}`} clipPath="url(#up)" className="light" />
+      <polyline points={curve} />
+      <line x1="0" x2="1440" y1={TOP} y2={TOP} />
+    </svg>
+  );
+});
+
+const Year = memo(function Year({ day }: { day: number }) {
+  const date = dateOf(day);
+  return (
+    <div className="year">
+      <label>
+        <span>Date</span>
+        <input
+          type="range"
+          min={1}
+          max={365}
+          value={day}
+          onChange={(e) => useStore.setState({ day: Number(e.target.value) })}
+          aria-valuetext={`${date.day} ${MONTHS[date.month - 1]}`}
+        />
+      </label>
+      <div>
+        {MARKS.map(([label, month, d]) => {
+          const n = dayOfYear({ year: YEAR, month, day: d });
+          return (
+            <button key={label} type="button" aria-pressed={n === day} onClick={() => useStore.setState({ day: n })}>
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+});

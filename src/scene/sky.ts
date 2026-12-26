@@ -3,7 +3,7 @@ import { BackSide, Color, ShaderMaterial, Vector3 } from 'three';
 // Sky and light by the sun's height in degrees: [height, top of the sky, horizon, sunlight, light strength, sky strength]
 const KEYS: [number, string, string, string, number, number][] = [
   [-14, '#0a1a30', '#1b3048', '#000000', 0, 0.16],
-  [-4, '#27436a', '#b98a86', '#ff8a4a', 0, 0.34],
+  [-4, '#274a78', '#9d8ea6', '#ff8a4a', 0, 0.34],
   [1, '#5f88b0', '#f2b98c', '#ff9450', 0.9, 0.5],
   [8, '#5c95c2', '#f3d3ae', '#ffbf83', 2.6, 0.66],
   [22, '#4a8cc2', '#d4e5ec', '#ffdcb0', 3.7, 0.78],

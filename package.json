@@ -14,13 +14,13 @@
     "test": "vitest run",
     "db:seed": "node scripts/seed.ts",
     "db:local": "npm run db:seed && wrangler d1 migrations apply storeysun --local && wrangler d1 execute storeysun --local --file .generated/seed.sql",
-    "start": "npm run build && npm run db:local && wrangler dev --local --port 8790",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test",
     "stills": "node scripts/stills.mjs",
     "measure": "node scripts/measure.mjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "start": "npm run build && npm run db:local && wrangler dev --local --port 8790"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",

@@ -139,15 +139,20 @@ function Stack({ building }: { building: Building }) {
   );
 }
 
+/** The only part of the panel that changes with the clock. */
+function PlanNow({ building, flat }: { building: Building; flat: Flat }) {
+  const day = useStore((s) => s.day);
+  const minute = useStore((s) => s.minute);
+  return <Plan building={building} flat={flat} sun={sunNow(building, day, minute)} />;
+}
+
 function FlatPanel({ building, flat }: { building: Building; flat: Flat }) {
   const view = useStore((s) => s.view);
   const day = useStore((s) => s.day);
-  const minute = useStore((s) => s.minute);
   const table = useStore((s) => s.sun?.[flat.id]);
   const offer = useStore((s) => s.offers[flat.id]) ?? { price: flat.listPrice, status: flat.listStatus };
   const { open } = useStore.getState();
   const month = dateOf(day).month - 1;
-  const sun = sunNow(building, day, minute);
   const lookOut = view.kind === 'window' ? view.room : null;
   const above = building.flats.find((f) => f.key === flat.key && f.floor === flat.floor + 1);
   const below = building.flats.find((f) => f.key === flat.key && f.floor === flat.floor - 1);
@@ -200,7 +205,7 @@ function FlatPanel({ building, flat }: { building: Building; flat: Flat }) {
             ),
         )}
       </div>
-      <Plan building={building} flat={flat} sun={sun} />
+      <PlanNow building={building} flat={flat} />
       {table && sunny && (
         <>
           <p className="fact">

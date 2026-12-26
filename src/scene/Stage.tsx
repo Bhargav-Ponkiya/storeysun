@@ -7,6 +7,7 @@ import {
   CanvasTexture,
   Color,
   DirectionalLight,
+  HemisphereLight,
   DoubleSide,
   FogExp2,
   InstancedMesh,
@@ -33,10 +34,11 @@ import { flatOf, floorNumber, reducedMotion, stopPlaying, useStore, type View } 
 import { furnitureGeometry } from './furniture.ts';
 import {
   CUT,
+  cutGeometry,
   farGeometry,
   finishGeometry,
   flatVolume,
-  floorGeometry,
+  floorsGeometry,
   glassGeometry,
   neighbourGeometry,
   treeGeometry,
@@ -123,16 +125,12 @@ function useDispose<T extends { dispose(): void }>(make: () => T, on: unknown[])
 /** Sky, sunlight and reflections, all from the real position of the sun. */
 function Daylight() {
   const { gl, scene, invalidate } = useThree();
-  const building = useStore((s) => s.building);
-  const day = useStore((s) => s.day);
-  const minute = useStore((s) => s.minute);
-  const view = useStore((s) => s.view);
   const light = useRef<DirectionalLight>(null);
+  const ambient = useRef<HemisphereLight>(null);
   const sky = useMemo(skyMaterial, []);
   const reflections = useRef<{ make: PMREMGenerator; room: Scene; target?: WebGLRenderTarget; at: number }>(null);
-  const sun = sunNow(building, day, minute);
-  const look = skyLook(sun.altitude);
-  const inside = view.kind === 'flat' || view.kind === 'floor';
+  const drawn = useRef('');
+  useEffect(() => useStore.subscribe(() => invalidate()), [invalidate]);
 
   useEffect(() => {
     const room = new Scene();
@@ -146,7 +144,15 @@ function Daylight() {
     };
   }, [gl, sky]);
 
-  useEffect(() => {
+  // Runs outside React: the clock moves on every frame while the day plays.
+  useFrame(() => {
+    const { building, day, minute, view } = useStore.getState();
+    const now = `${building.data.id} ${day} ${minute} ${JSON.stringify(view)}`;
+    if (drawn.current === now || !reflections.current) return;
+    drawn.current = now;
+    const sun = sunNow(building, day, minute);
+    const look = skyLook(sun.altitude);
+    const inside = view.kind === 'flat' || view.kind === 'floor';
     const u = sky.uniforms;
     u.top!.value.copy(look.top);
     u.horizon!.value.copy(look.horizon);
@@ -156,9 +162,10 @@ function Daylight() {
     (scene.fog as FogExp2 | null)?.color.copy(look.horizon);
     scene.environmentIntensity = look.skyStrength * (inside ? 0.42 : 0.5);
 
+    const turn = phone() ? 6 : 3;
     // Reflections are redrawn only when the sun has moved enough to notice.
     const r = reflections.current;
-    const step = Math.round(sun.altitude / 3) * 1000 + Math.round(sun.azimuth / 12);
+    const step = Math.round(sun.altitude / turn) * 1000 + Math.round(sun.azimuth / (turn * 4));
     if (r && r.at !== step) {
       const next = r.make.fromScene(r.room, 0, 0.1, 100, { size: 64 });
       scene.environment = next.texture;
@@ -166,6 +173,12 @@ function Daylight() {
       r.target = next;
       r.at = step;
     }
+
+    const fill = ambient.current!;
+    const high = sun.altitude > 4;
+    fill.color.set(high ? '#f3efe9' : '#a9b9d6');
+    fill.groundColor.set(high ? '#d8b591' : '#6d7690');
+    fill.intensity = look.skyStrength * (inside ? 0.8 : 0.45);
 
     const lamp = light.current!;
     const flat = flatOf(building, view);
@@ -197,10 +210,9 @@ function Daylight() {
     c.updateProjectionMatrix();
     lamp.target.updateMatrixWorld();
     gl.shadowMap.needsUpdate = true;
-    invalidate();
   });
 
-  const size = phone() ? 1536 : 3072;
+  const size = phone() ? 1024 : 3072;
   return (
     <>
       <mesh material={sky} scale={900} renderOrder={-1} raycast={() => null} frustumCulled={false}>
@@ -215,7 +227,7 @@ function Daylight() {
         shadow-bias={-0.0003}
         shadow-radius={2.5}
       />
-      <hemisphereLight args={['#f3efe9', '#d8b591', look.skyStrength * (inside ? 0.8 : 0.45)]} />
+      <hemisphereLight ref={ambient} />
     </>
   );
 }
@@ -248,38 +260,32 @@ const clearGlass = new MeshStandardMaterial({
   depthWrite: false,
 });
 
-function FloorMesh({
-  building,
-  floor,
-  open,
-}: {
-  building: Building;
-  floor: Floor;
-  open: 'closed' | 'cut' | 'above' | 'look-out';
-}) {
-  const whole = useDispose(() => floorGeometry(building, floor), [building, floor]);
-  const panes = useDispose(() => glassGeometry(floor), [floor]);
-  if (open === 'above') return <mesh geometry={whole} material={shadowOnly} castShadow raycast={() => null} />;
+/** Closed floors are joined into one shape. Only the open floor is drawn by itself. */
+function Floors({ building }: { building: Building }) {
+  const view = useStore((s) => s.view);
+  const opened = floorNumber(building, view) ?? Infinity;
+  const lookOut = view.kind === 'window';
+  const below = useMemo(() => building.floors.filter((f) => lookOut || f.number < opened), [building, opened, lookOut]);
+  const above = useMemo(() => building.floors.filter((f) => !lookOut && f.number >= opened), [building, opened, lookOut]);
+  const drawn = useDispose(() => floorsGeometry(building, below), [building, below]);
+  const shadow = useDispose(() => floorsGeometry(building, above), [building, above]);
+  const panes = useDispose(() => glassGeometry(below), [below]);
+  const floor = building.floors[opened - 1];
   return (
     <>
-      <mesh
-        geometry={whole}
-        material={open === 'cut' ? shadowOnly : solid}
-        castShadow
-        receiveShadow={open !== 'cut'}
-        raycast={() => null}
-      />
-      {open !== 'cut' && <mesh geometry={panes} material={open === 'look-out' ? clearGlass : glass} raycast={() => null} />}
-      {open === 'cut' && <OpenFloor building={building} floor={floor} />}
-      {(open === 'cut' || open === 'look-out') && <Finish floor={floor} />}
-      {(open === 'cut' || open === 'look-out') && <Furniture building={building} floor={floor} />}
+      <mesh geometry={drawn} material={solid} castShadow receiveShadow raycast={() => null} />
+      <mesh geometry={panes} material={lookOut ? clearGlass : glass} raycast={() => null} />
+      <mesh geometry={shadow} material={shadowOnly} castShadow raycast={() => null} />
+      {floor && !lookOut && <OpenFloor building={building} floor={floor} />}
+      {floor && <Finish floor={floor} />}
+      {floor && <Furniture building={building} floor={floor} />}
     </>
   );
 }
 
 function OpenFloor({ building, floor }: { building: Building; floor: Floor }) {
-  const cut = useDispose(() => floorGeometry(building, floor, CUT), [building, floor]);
-  const panes = useDispose(() => glassGeometry(floor, CUT), [floor]);
+  const cut = useDispose(() => cutGeometry(building, floor), [building, floor]);
+  const panes = useDispose(() => glassGeometry([floor], CUT), [floor]);
   return (
     <>
       <mesh geometry={cut} material={solid} receiveShadow raycast={() => null} />
@@ -323,7 +329,9 @@ const CLOSED: Record<Status, number> = { available: 0, reserved: 0.5, sold: 1 };
 function Blinds({ building }: { building: Building }) {
   const offers = useStore((s) => s.offers);
   const view = useStore((s) => s.view);
-  const night = useStore((s) => 1 - Math.min(1, Math.max(0, (sunNow(s.building, s.day, s.minute).altitude + 5) / 7)));
+  const night = useStore(
+    (s) => Math.round(10 * (1 - Math.min(1, Math.max(0, (sunNow(s.building, s.day, s.minute).altitude + 5) / 7)))) / 10,
+  );
   const invalidate = useThree((s) => s.invalidate);
   const blinds = useRef<InstancedMesh>(null);
   const lamps = useRef<InstancedMesh>(null);
@@ -341,10 +349,14 @@ function Blinds({ building }: { building: Building }) {
   useEffect(() => {
     shown.current = windows.map(({ flat }) => CLOSED[flat.listStatus]);
   }, [windows]);
-  useEffect(() => invalidate());
+  const stale = useRef(true);
+  useEffect(() => {
+    stale.current = true;
+    invalidate();
+  });
 
   useFrame((_, delta) => {
-    if (!blinds.current || !lamps.current) return;
+    if (!stale.current || !blinds.current || !lamps.current) return;
     const matrix = new Matrix4();
     const turn = new Quaternion();
     const up = new Vector3(0, 1, 0);
@@ -376,6 +388,7 @@ function Blinds({ building }: { building: Building }) {
     });
     blinds.current.instanceMatrix.needsUpdate = true;
     lamps.current.instanceMatrix.needsUpdate = true;
+    stale.current = moving;
     if (moving) invalidate();
   });
 
@@ -401,7 +414,7 @@ function Blinds({ building }: { building: Building }) {
         visible={night > 0}
       >
         <boxGeometry args={[1, 1, 0.01]} />
-        <meshBasicMaterial color="#ffcf8a" transparent opacity={night * 0.9} />
+        <meshBasicMaterial color="#ffc56e" toneMapped={false} transparent opacity={night * 0.95} />
       </instancedMesh>
     </>
   );
@@ -673,28 +686,12 @@ function CameraRig({ building }: { building: Building }) {
 
 function World() {
   const building = useStore((s) => s.building);
-  const view = useStore((s) => s.view);
-  const opened = floorNumber(building, view);
-  const state = (n: number) =>
-    opened === undefined
-      ? 'closed'
-      : view.kind === 'window'
-        ? n === opened
-          ? 'look-out'
-          : 'closed'
-        : n > opened
-          ? 'above'
-          : n === opened
-            ? 'cut'
-            : 'closed';
   return (
     <>
       <Daylight />
       <group key={building.data.id}>
         <Surroundings building={building} />
-        {building.floors.map((floor) => (
-          <FloorMesh key={floor.number} building={building} floor={floor} open={state(floor.number)} />
-        ))}
+        <Floors building={building} />
         <Blinds building={building} />
         <Flats building={building} />
         <Beams building={building} />
@@ -734,7 +731,7 @@ export function Stage({ showRate }: { showRate: boolean }) {
       <Canvas
         frameloop="demand"
         shadows={{ type: PCFShadowMap }}
-        dpr={[1, phone() ? 1.5 : 1.75]}
+        dpr={[1, phone() ? 1.25 : 1.75]}
         camera={{ fov: 32, near: 0.1, far: 1500 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         onCreated={({ gl, scene }) => {

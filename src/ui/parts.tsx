@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { Building, Flat } from '../building/plan.ts';
 import { MONTHS } from '../sun/clock.ts';
 import type { SunNow } from '../scene/light.ts';
+import { useStore } from '../store.ts';
 import { floorPatches } from '../scene/light.ts';
 
 export const money = (value: number, currency: string) =>
@@ -135,8 +136,8 @@ export function canDraw3D(): boolean {
 
 const HOURS = [8, 12, 17, 21];
 /** Pictures of the building at four times of day, made from the 3D model. */
-export function Stills({ building, minute, children }: { building: Building; minute: number; children?: ReactNode }) {
-  const hour = HOURS.reduce((a, b) => (Math.abs(b * 60 - minute) < Math.abs(a * 60 - minute) ? b : a));
+export function Stills({ building, children }: { building: Building; children?: ReactNode }) {
+  const hour = useStore(({ minute }) => HOURS.reduce((a, b) => (Math.abs(b * 60 - minute) < Math.abs(a * 60 - minute) ? b : a)));
   const { id, name } = building.data;
   return (
     <div className="stills">
