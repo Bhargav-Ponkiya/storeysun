@@ -4,7 +4,7 @@ import { CITIES } from '../sun/cities.ts';
 import { YEAR } from '../sun/flats.ts';
 import { BALCONY, EYE, OPPOSITE_WIDTH, ownWindowSun, STOREY, type OwnWindow } from '../sun/own-window.ts';
 import { sunPosition } from '../sun/position.ts';
-import { MonthBars, useTitle } from '../ui/parts.tsx';
+import { Maker, MonthBars, useTitle } from '../ui/parts.tsx';
 
 const WAYS = ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'];
 
@@ -132,6 +132,7 @@ export function YourWindow() {
           Want real buildings on a map? <a href="https://www.shadowmap.org/">Shadowmap</a> and{' '}
           <a href="https://shademap.app/">ShadeMap</a> do that.
         </p>
+        <Maker />
       </section>
     </main>
   );

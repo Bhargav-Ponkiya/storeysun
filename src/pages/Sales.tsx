@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { changeOffer, loadOffers, resetOffers } from '../api.ts';
 import type { Status } from '../building/types.ts';
 import { useStore, type Offer } from '../store.ts';
-import { money, STATUS, useTitle } from '../ui/parts.tsx';
+import { Maker, money, STATUS, useTitle } from '../ui/parts.tsx';
 import { StageArea } from '../ui/StageArea.tsx';
 
 export function Sales() {
@@ -133,6 +133,7 @@ export function Sales() {
             })}
           </tbody>
         </table>
+        <Maker />
       </aside>
     </main>
   );

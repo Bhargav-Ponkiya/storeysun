@@ -4,7 +4,7 @@ import type { Building, Flat } from '../building/plan.ts';
 import { sunNow } from '../scene/light.ts';
 import { dateOf, flatOf, floorNumber, playDay, reducedMotion, useStore } from '../store.ts';
 import { MONTHS } from '../sun/clock.ts';
-import { hours, money, MonthBars, Plan, STATUS, useTitle } from '../ui/parts.tsx';
+import { hours, Maker, money, MonthBars, Plan, STATUS, useTitle } from '../ui/parts.tsx';
 import { Search } from '../ui/Search.tsx';
 import { StageArea } from '../ui/StageArea.tsx';
 
@@ -59,6 +59,7 @@ function BuildingPanel({ building }: { building: Building }) {
           </button>
         ))}
         <p className="note">{building.data.about} Hours are for a clear sky.</p>
+        <Maker />
       </section>
     </>
   );

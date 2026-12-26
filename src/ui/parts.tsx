@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import type { Building, Flat } from '../building/plan.ts';
 import { MONTHS } from '../sun/clock.ts';
 import type { SunNow } from '../scene/light.ts';
@@ -48,7 +48,9 @@ export function MonthBars({ values, current, label }: { values: number[]; curren
         {values.map((value, i) => (
           <li key={MONTHS[i]} aria-current={current === i ? 'true' : undefined}>
             <span className="value">{value.toFixed(1)}</span>
-            <span className="bar" style={{ height: `${Math.max(1.5, (value / top) * 100)}%` }} />
+            <span className="track">
+              <span className="bar" style={{ height: `${(value / top) * 100}%` }} />
+            </span>
             <abbr title={MONTHS[i]}>{MONTHS[i]!.slice(0, 1)}</abbr>
           </li>
         ))}
@@ -147,17 +149,17 @@ export function Stills({ building, children }: { building: Building; children?: 
   );
 }
 
+export function Maker() {
+  return (
+    <p className="note maker">
+      Made by <a href="https://bhargav-ponkiya-dev.vercel.app">Bhargav Ponkiya</a>.{' '}
+      <a href="https://github.com/Bhargav-Ponkiya/storeysun">Read the code</a>.
+    </p>
+  );
+}
+
 export function useTitle(title: string) {
   useEffect(() => {
     document.title = title;
   }, [title]);
-}
-
-export function useDelayed<T>(value: T, milliseconds: number): T {
-  const [late, setLate] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setLate(value), milliseconds);
-    return () => clearTimeout(timer);
-  }, [value, milliseconds]);
-  return late;
 }

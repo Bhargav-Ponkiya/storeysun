@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { searchFor, type SearchReply } from '../api.ts';
 import { applyFilters, cleanFilters, isEmpty, NO_FILTERS, SUNNY_HOURS, type Facts, type Filters } from '../search/filters.ts';
-import { useStore } from '../store.ts';
+import { reducedMotion, useStore } from '../store.ts';
 import { hours, money } from './parts.tsx';
 
 export function useFacts(): Facts[] {
@@ -36,6 +36,7 @@ export function Search() {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const { open: go, set } = useStore.getState();
+  const answerAt = useRef<HTMLDivElement>(null);
   const active = !isEmpty(filters);
   const found = useMemo(() => (active ? applyFilters(facts, filters) : null), [active, facts, filters]);
 
@@ -52,7 +53,12 @@ export function Search() {
     setBusy(false);
     setReply(answer);
     setFilters(answer.filters);
-    setOpen(true);
+    setOpen(false);
+    // On a phone the answer would otherwise land below the screen.
+    if (innerWidth < 900)
+      requestAnimationFrame(() =>
+        answerAt.current?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }),
+      );
   };
   const change = (key: keyof Filters, value: unknown) =>
     setFilters((f) => cleanFilters({ ...f, [key]: value === '' ? null : value }));
@@ -108,52 +114,7 @@ export function Search() {
           </button>
         </div>
       </form>
-      <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? 'Hide filters' : 'Or set the filters yourself'}
-      </button>
-      {open && (
-        <div className="filters">
-          {field('minBedrooms', 'Bedrooms, at least', 1)}
-          {field('maxPrice', `Price up to (${building.data.currency})`, 10000)}
-          {choice('sunTime', 'Sun in the', SUN)}
-          {field('minSunHours', 'Hours of sun a day', 0.5)}
-          {field('minFloor', 'Floor, at least', 1)}
-          {choice('facing', 'Facing', { north: 'North', east: 'East', south: 'South', west: 'West' })}
-          {field('minArea', 'Size, at least (m²)', 5)}
-          {choice('sort', 'Show first', SORT, 'Best match')}
-          {(filters.maxBedrooms !== null || filters.minPrice !== null || filters.maxFloor !== null || filters.includeSold) && (
-            <p>
-              Also:{' '}
-              {[
-                filters.maxBedrooms !== null && (['maxBedrooms', `at most ${filters.maxBedrooms} bedrooms`] as const),
-                filters.minPrice !== null && (['minPrice', `from ${money(filters.minPrice, building.data.currency)}`] as const),
-                filters.maxFloor !== null && (['maxFloor', `floor ${filters.maxFloor} or lower`] as const),
-                filters.includeSold && (['includeSold', 'sold flats too'] as const),
-              ]
-                .filter((x) => x !== false)
-                .map(([key, text]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className="chip"
-                    onClick={() => change(key, key === 'includeSold' ? false : null)}
-                    aria-label={`Remove: ${text}`}
-                  >
-                    {text} ×
-                  </button>
-                ))}
-            </p>
-          )}
-        </div>
-      )}
-      <div aria-live="polite">
-        {reply && (
-          <p className="note">
-            {reply.by === 'ai'
-              ? 'AI turned your sentence into the filters above. It never sees or picks the flats.'
-              : `${reply.note ?? 'AI search is off'}, so a simple word reader set the filters. Check them.`}
-          </p>
-        )}
+      <div aria-live="polite" className="reply" ref={answerAt}>
         {reply && !active && (
           <p className="note">I couldn't find anything to filter by in that. Try a price, bedrooms, a floor or a time of day.</p>
         )}
@@ -200,7 +161,52 @@ export function Search() {
             {found.length > 6 && <p className="note">All {found.length} are marked in orange on the building.</p>}
           </div>
         )}
+        {reply && (
+          <p className="note">
+            {reply.by === 'ai'
+              ? 'AI turned your sentence into filters. It never sees or picks the flats.'
+              : `${reply.note ?? 'AI search is off'}, so a simple word reader set the filters.`}
+          </p>
+        )}
       </div>
+      <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Hide filters' : active ? 'Change the filters' : 'Or set the filters yourself'}
+      </button>
+      {open && (
+        <div className="filters">
+          {field('minBedrooms', 'Bedrooms, at least', 1)}
+          {field('maxPrice', `Price up to (${building.data.currency})`, 10000)}
+          {choice('sunTime', 'Sun in the', SUN)}
+          {field('minSunHours', 'Hours of sun a day', 0.5)}
+          {field('minFloor', 'Floor, at least', 1)}
+          {choice('facing', 'Facing', { north: 'North', east: 'East', south: 'South', west: 'West' })}
+          {field('minArea', 'Size, at least (m²)', 5)}
+          {choice('sort', 'Show first', SORT, 'Best match')}
+          {(filters.maxBedrooms !== null || filters.minPrice !== null || filters.maxFloor !== null || filters.includeSold) && (
+            <p>
+              Also:{' '}
+              {[
+                filters.maxBedrooms !== null && (['maxBedrooms', `at most ${filters.maxBedrooms} bedrooms`] as const),
+                filters.minPrice !== null && (['minPrice', `from ${money(filters.minPrice, building.data.currency)}`] as const),
+                filters.maxFloor !== null && (['maxFloor', `floor ${filters.maxFloor} or lower`] as const),
+                filters.includeSold && (['includeSold', 'sold flats too'] as const),
+              ]
+                .filter((x) => x !== false)
+                .map(([key, text]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className="chip"
+                    onClick={() => change(key, key === 'includeSold' ? false : null)}
+                    aria-label={`Remove: ${text}`}
+                  >
+                    {text} ×
+                  </button>
+                ))}
+            </p>
+          )}
+        </div>
+      )}
     </section>
   );
 }

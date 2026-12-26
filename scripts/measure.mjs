@@ -46,6 +46,7 @@ const graphics = await page.evaluate(() => {
   return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
 });
 await page.waitForTimeout(8000);
+await page.getByText('View options').click();
 await page.getByRole('button', { name: 'Show frame rate' }).click();
 await page.getByRole('button', { name: /Play the day/ }).click();
 await page.waitForTimeout(6000);

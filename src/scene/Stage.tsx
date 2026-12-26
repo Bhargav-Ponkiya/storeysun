@@ -437,13 +437,14 @@ function Flats({ building }: { building: Building }) {
     .filter((flat) => flat.floor <= opened)
     .map((flat) => {
       const isCut = flat.floor === opened;
-      const strength = isCut ? 0 : pointed === flat.id ? 0.5 : matches?.has(flat.id) ? 0.36 : 0;
+      const strength = isCut ? 0 : pointed === flat.id ? 0.5 : matches ? (matches.has(flat.id) ? 0.3 : 0.62) : 0;
       return (
         <FlatVolume
           key={flat.id}
           building={building}
           flat={flat}
           strength={strength}
+          faded={!isCut && !!matches && !matches.has(flat.id) && pointed !== flat.id}
           events={{
             onPointerOver: (e: { stopPropagation(): void }) => (e.stopPropagation(), set({ pointed: flat.id })),
             onPointerOut: () => set({ pointed: null }),
@@ -460,11 +461,29 @@ function Flats({ building }: { building: Building }) {
     });
 }
 
-function FlatVolume({ building, flat, strength, events }: { building: Building; flat: Flat; strength: number; events: object }) {
+function FlatVolume({
+  building,
+  flat,
+  strength,
+  faded,
+  events,
+}: {
+  building: Building;
+  flat: Flat;
+  strength: number;
+  faded: boolean;
+  events: object;
+}) {
   const geometry = useDispose(() => flatVolume(flat, floorOf(building, flat)), [building, flat]);
   return (
     <mesh geometry={geometry} {...events}>
-      <meshBasicMaterial color={SUN_ORANGE} transparent opacity={strength} visible={strength > 0} depthWrite={false} />
+      <meshBasicMaterial
+        color={faded ? '#dfe6e4' : SUN_ORANGE}
+        transparent
+        opacity={strength}
+        visible={strength > 0}
+        depthWrite={false}
+      />
     </mesh>
   );
 }

@@ -5,8 +5,8 @@ import { dateOf, daylightOf, playDay, stopPlaying, useStore } from '../store.ts'
 import { dayOfYear, formatTime, MONTHS } from '../sun/clock.ts';
 import { YEAR } from '../sun/flats.ts';
 
-const TOP = 78;
-const RISE = 1.05;
+const TOP = 72;
+const RISE = 0.95;
 const MARKS = [
   ['21 Mar', 3, 21],
   ['21 Jun', 6, 21],
@@ -26,7 +26,7 @@ export function TimeRail() {
     stopPlaying();
     useStore.setState({ minute: value });
   };
-  const y = TOP - Math.max(-12, sun.altitude) * RISE;
+  const y = TOP - Math.max(-5, sun.altitude) * RISE;
   const spoken = `${formatTime(minute)}, ${sun.altitude > 0 ? `sun ${Math.round(sun.altitude)} degrees up` : 'sun is down'}`;
   return (
     <section className="rail" aria-label="Date and time">
@@ -65,10 +65,10 @@ export function TimeRail() {
           aria-label="Time of day"
           aria-valuetext={spoken}
         />
-        <span className="tick" style={{ left: `${(rise / 1440) * 100}%` }}>
+        <span className="tick" hidden={Math.abs(minute - rise) < 70} style={{ left: `${(rise / 1440) * 100}%` }}>
           {formatTime(rise)}
         </span>
-        <span className="tick" style={{ left: `${(set / 1440) * 100}%` }}>
+        <span className="tick" hidden={Math.abs(minute - set) < 70} style={{ left: `${(set / 1440) * 100}%` }}>
           {formatTime(set)}
         </span>
       </div>
@@ -81,7 +81,7 @@ const Curve = memo(function Curve({ building, day }: { building: Building; day: 
   const curve = useMemo(() => {
     const points: string[] = [];
     for (let m = 0; m <= 1440; m += 10)
-      points.push(`${m},${(TOP - Math.max(-12, sunNow(building, day, m).altitude) * RISE).toFixed(1)}`);
+      points.push(`${m},${(TOP - Math.max(-5, sunNow(building, day, m).altitude) * RISE).toFixed(1)}`);
     return points.join(' ');
   }, [building, day]);
   return (

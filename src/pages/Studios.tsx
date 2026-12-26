@@ -70,6 +70,14 @@ export function Studios() {
         No curved walls, sloping roofs or imported models yet. It counts direct sun under a clear sky, which is not a
         planning-grade daylight study. It makes no claim about sale prices.
       </p>
+      <section className="contact">
+        <h2>Want this for your building?</h2>
+        <p>
+          I’m Bhargav Ponkiya, and I made Storeysun.{' '}
+          <a href="https://bhargav-ponkiya-dev.vercel.app">Tell me what you’re building</a>. To see how fast it runs on your
+          phone, open it <a href="/?rate">with the frame rate showing</a>.
+        </p>
+      </section>
     </main>
   );
 }

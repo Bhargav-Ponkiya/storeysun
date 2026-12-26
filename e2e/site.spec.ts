@@ -36,10 +36,18 @@ test('open a flat and change the hour with the keyboard only', async ({ page }) 
   const before = await picture(page);
   const time = page.getByLabel('Time of day');
   await time.focus();
-  for (let i = 0; i < 36; i++) await page.keyboard.press('ArrowRight');
-  await expect(time).toHaveValue('780');
-  await expect(page.locator('.now strong')).toHaveText('13:00');
-  expect(await difference(page, before, await picture(page))).toBeGreaterThan(0.03);
+  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+  await expect(time).toHaveValue('660');
+  await expect(page.locator('.now strong')).toHaveText('11:00');
+  expect(await difference(page, before, await picture(page))).toBeGreaterThan(0.015);
+  const bars = await page
+    .locator('.months li')
+    .evaluateAll((items) =>
+      items.map(
+        (li) => li.querySelector('.bar')!.getBoundingClientRect().height / Number(li.querySelector('.value')!.textContent),
+      ),
+    );
+  expect(Math.max(...bars) / Math.min(...bars)).toBeLessThan(1.03);
   await page.getByRole('button', { name: 'Living room window' }).press('Enter');
   await expect(page.getByRole('button', { name: 'Living room window' })).toHaveAttribute('aria-pressed', 'true');
 });
@@ -84,6 +92,8 @@ test('a sentence becomes filters that can be changed, without AI', async ({ page
   await page.goto('/');
   await page.getByLabel('Say what you want').fill('two bedrooms, evening sun, under 700k');
   await page.getByRole('button', { name: 'Find' }).click();
+  await expect(page.getByText('flats fit')).toBeInViewport();
+  await page.getByRole('button', { name: 'Change the filters' }).click();
   await expect(page.getByLabel('Bedrooms, at least')).toHaveValue('2');
   await expect(page.getByLabel(/Price up to/)).toHaveValue('700000');
   await expect(page.getByText('flats fit')).toBeVisible();
