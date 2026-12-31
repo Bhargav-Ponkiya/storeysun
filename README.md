@@ -32,20 +32,22 @@ React, TypeScript, React Three Fiber, Hono, Cloudflare Workers and D1.
 
 ## Measured
 
-All on 2026-12-26.
+The sun and search rows are from 2026-12-26. Speed was measured again on 2026-12-31, on the live site.
 
-| What                                                                             | Result                                                                                                         |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Sun position against NASA JPL Horizons: 56 positions, 8 cities, both hemispheres | Largest gap 0.008 degrees                                                                                      |
-| Hours of sun for all 39 flats, 12 months                                         | About 40 ms in Node on a laptop                                                                                |
-| First visit, phone screen, simulated 4G (9 Mbit/s), processor slowed 4 times     | 0.64 to 0.67 MB. Usable in 2.6 to 6.6 s, 3D in 4.3 to 9.2 s                                                    |
-| First visit, simulated slow 4G (1.6 Mbit/s), processor slowed 4 times            | 0.70 to 0.75 MB. Usable in 2.8 to 4.9 s, 3D in 6.8 to 10.8 s                                                   |
-| Playing the day at phone size, processor slowed 4 times                          | 25 to 40 frames a second for the building, 21 to 40 inside a flat. The slowest 5%: 10 to 32                    |
-| 30 test searches with the live AI model                                          | 28 of 30 give exactly the expected filters. No invented flats. It was 23 before its instructions were improved |
-| 10 other searches, written before that change was tried and run once             | 9 of 10. No invented flats                                                                                     |
-| The same 30 with the plain word reader, which was written with them in mind      | 30 of 30. No invented flats                                                                                    |
+| What                                                                             | Result                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sun position against NASA JPL Horizons: 56 positions, 8 cities, both hemispheres | Largest gap 0.008 degrees                                                                                                                                                                              |
+| Hours of sun for all 39 flats, 12 months                                         | About 40 ms in Node on a laptop                                                                                                                                                                        |
+| First visit, phone screen, simulated 4G (9 Mbit/s), processor slowed 4 times     | 0.55 MB. Usable in 2.8 s, 3D in 3.9 s                                                                                                                                                                  |
+| First visit, simulated slow 4G (1.6 Mbit/s), processor slowed 4 times            | 0.61 MB. Usable in 3.0 s, 3D in 5.7 s                                                                                                                                                                  |
+| Playing the day at phone size, processor slowed 4 times                          | 60 frames a second for the building, 55 inside a flat. The slowest 5%: 52 and 53                                                                                                                       |
+| 30 test searches with the live AI model                                          | 28 of 30 give exactly the expected filters. No invented flats. It was 23 before its instructions were improved. On 2026-12-31 AI answered 28, the plain word reader the other 2, and all 30 were right |
+| 10 other searches, written before that change was tried and run once             | 9 of 10. No invented flats                                                                                                                                                                             |
+| The same 30 with the plain word reader, which was written with them in mind      | 30 of 30. No invented flats                                                                                                                                                                            |
 
-Each speed is the middle of 3 visits (`npm run measure`) on a laptop with Intel UHD graphics, on battery. The ranges cover 6 rounds on a local copy: the best came first, and later the same laptop ran slower. One round on the live site gave 5.3 to 6.0 s until usable and 20 to 25 frames a second, which misses the targets of 5 s and 30 frames. **It has not been measured on a real phone yet.** Open [the site with `?rate`](https://storeysun.bhargavp.workers.dev/?rate) to see the frame rate on yours. To score the search again: `npm run eval:search <address>`.
+Each load time is the middle of 3 visits (`npm run measure`) on a laptop with Intel UHD graphics, plugged in. It varies with the laptop: on battery, on 2026-12-26, the same test gave 2.6 to 6.6 s until usable and 20 to 40 frames a second. The version before this one, measured minutes earlier on 2026-12-31, gave 3.9 s and 40 frames.
+
+**A slow device gets a simpler picture.** Below 24 frames a second, Storeysun draws fewer pixels and fewer shadow updates. If that is not enough, it stops the animation and offers pictures. Tested with all drawing done by the processor, at about 5 frames a second. **It has not been measured on a real phone yet.** Open [the site with `?rate`](https://storeysun.bhargavp.workers.dev/?rate) to see the frame rate on yours. To score the search again: `npm run eval:search <address>`.
 
 ## Limits
 
