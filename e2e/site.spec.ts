@@ -113,6 +113,22 @@ test('without 3D there are pictures, plans and sun hours', async ({ page }) => {
   await expect(page.getByRole('img', { name: /Floor plan/ })).toBeVisible();
 });
 
+test('Back closes the flat instead of leaving the site', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /^Flat 9A/ }).click();
+  await expect(page.getByRole('heading', { name: 'Flat 9A' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'See the sun in a flat' })).toBeVisible();
+  await page.goForward();
+  await expect(page.getByRole('heading', { name: 'Flat 9A' })).toBeVisible();
+});
+
+test('it opens on today, also at the end of a month', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-31T12:00:00'));
+  await page.goto('/?pictures');
+  await expect(page.locator('.now')).toContainText('31 January');
+});
+
 test('the second building works', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /Wattle Yard/ }).click();

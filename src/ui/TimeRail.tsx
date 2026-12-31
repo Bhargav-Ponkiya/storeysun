@@ -113,11 +113,17 @@ const Year = memo(function Year({ day }: { day: number }) {
           aria-valuetext={`${date.day} ${MONTHS[date.month - 1]}`}
         />
       </label>
-      <div>
+      <div className="marks">
         {MARKS.map(([label, month, d]) => {
           const n = dayOfYear({ year: YEAR, month, day: d });
           return (
-            <button key={label} type="button" aria-pressed={n === day} onClick={() => useStore.setState({ day: n })}>
+            <button
+              key={label}
+              type="button"
+              style={{ '--at': (n - 1) / 364 } as React.CSSProperties}
+              aria-pressed={n === day}
+              onClick={() => useStore.setState({ day: n })}
+            >
               {label}
             </button>
           );

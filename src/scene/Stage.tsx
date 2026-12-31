@@ -122,13 +122,14 @@ function useDispose<T extends { dispose(): void }>(make: () => T, on: unknown[])
 }
 
 /** Sky, sunlight and reflections, all from the real position of the sun. */
-function Daylight() {
+function Daylight({ savesWork }: { savesWork: { current: boolean } }) {
   const { gl, scene, invalidate } = useThree();
   const light = useRef<DirectionalLight>(null);
   const ambient = useRef<HemisphereLight>(null);
   const sky = useMemo(skyMaterial, []);
   const reflections = useRef<{ make: PMREMGenerator; room: Scene; target?: WebGLRenderTarget; at: number }>(null);
   const drawn = useRef('');
+  const skipped = useRef(0);
   useEffect(() => useStore.subscribe(() => invalidate()), [invalidate]);
 
   useEffect(() => {
@@ -145,8 +146,8 @@ function Daylight() {
 
   // Runs outside React: the clock moves on every frame while the day plays.
   useFrame(() => {
-    const { building, day, minute, view } = useStore.getState();
-    const now = `${building.data.id} ${day} ${minute} ${JSON.stringify(view)}`;
+    const { building, day, minute, view, playing } = useStore.getState();
+    const now = `${building.data.id} ${day} ${minute} ${playing} ${JSON.stringify(view)}`;
     if (drawn.current === now || !reflections.current) return;
     drawn.current = now;
     const sun = sunNow(building, day, minute);
@@ -208,7 +209,9 @@ function Daylight() {
     [c.left, c.right, c.top, c.bottom] = [-reach, reach, reach, -reach];
     c.updateProjectionMatrix();
     lamp.target.updateMatrixWorld();
-    gl.shadowMap.needsUpdate = true;
+    // Shadows cost about as much as the picture, so a slow device redraws them on every third frame while the day plays.
+    skipped.current = savesWork.current && playing && skipped.current < 2 ? skipped.current + 1 : 0;
+    gl.shadowMap.needsUpdate = skipped.current === 0;
   });
 
   const size = phone() ? 1024 : 3072;
@@ -710,11 +713,44 @@ function CameraRig({ building }: { building: Building }) {
   return null;
 }
 
-function World() {
+/**
+ * Watches how fast frames follow each other while something moves. Below 24 a second the picture gets fewer pixels and
+ * fewer shadow updates. If that doesn't bring it to 10, the day stops playing and the page offers pictures.
+ */
+function Pace({ savesWork, setDpr }: { savesWork: { current: boolean }; setDpr: (dpr: number) => void }) {
+  const gaps = useRef<number[]>([]);
+  const last = useRef(0);
+  useFrame(() => {
+    const now = performance.now();
+    const gap = now - last.current;
+    last.current = now;
+    // A long gap means nothing was moving, not that drawing was slow.
+    if (gap > 1000) gaps.current = [];
+    else gaps.current.push(gap);
+    // The first frames also build shapes and shaders, so they are not counted.
+    const counted = gaps.current.slice(5).sort((a, b) => a - b);
+    if (counted.length < 5 || (counted.length < 20 && counted.reduce((a, b) => a + b, 0) < 1200)) return;
+    const middle = counted[Math.floor(counted.length / 2)]!;
+    gaps.current = [];
+    if (middle < 1000 / 24) return;
+    if (!savesWork.current) {
+      savesWork.current = true;
+      setDpr(phone() ? 0.8 : 1);
+    } else if (middle > 100 && !useStore.getState().slow) {
+      stopPlaying();
+      useStore.setState({ slow: true });
+    }
+  });
+  return null;
+}
+
+function World({ setDpr }: { setDpr: (dpr: number) => void }) {
   const building = useStore((s) => s.building);
+  const savesWork = useRef(false);
   return (
     <>
-      <Daylight />
+      <Pace savesWork={savesWork} setDpr={setDpr} />
+      <Daylight savesWork={savesWork} />
       <group key={building.data.id}>
         <Surroundings building={building} />
         <Floors building={building} />
@@ -752,12 +788,13 @@ function FrameRate({ report }: { report: (text: string) => void }) {
 
 export function Stage({ showRate }: { showRate: boolean }) {
   const [rate, setRate] = useState('Measuring…');
+  const [dpr, setDpr] = useState<number | [number, number]>([1, phone() ? 1.25 : 1.75]);
   return (
     <>
       <Canvas
         frameloop="demand"
         shadows={{ type: PCFShadowMap }}
-        dpr={[1, phone() ? 1.25 : 1.75]}
+        dpr={dpr}
         camera={{ fov: 32, near: 0.1, far: 1500 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         onCreated={({ gl, scene }) => {
@@ -771,7 +808,7 @@ export function Stage({ showRate }: { showRate: boolean }) {
         tabIndex={-1}
         aria-hidden="true"
       >
-        <World />
+        <World setDpr={setDpr} />
         {showRate && <FrameRate report={setRate} />}
       </Canvas>
       {showRate && <output className="rate">{rate}</output>}

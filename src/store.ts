@@ -31,6 +31,8 @@ interface State {
   /** Flats that match the search, or null when nothing is being searched for. */
   matches: Set<string> | null;
   pointed: string | null;
+  /** True when this device can't move the 3D picture smoothly, even at its lowest quality. */
+  slow: boolean;
   set: (change: Partial<State>) => void;
   openBuilding: (id: string) => void;
   open: (view: View) => void;
@@ -41,34 +43,44 @@ const listOffers = (building: Building) =>
 
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const query = new URLSearchParams(location.search);
-const first = findBuilding(query.get('building'));
+/** What the address says: the building, the open flat, the date and the hour. */
+function readAddress() {
+  const query = new URLSearchParams(location.search);
+  const number = (name: string, low: number, high: number) => {
+    const value = Number(query.get(name) ?? NaN);
+    return value >= low && value <= high ? Math.round(value) : undefined;
+  };
+  const building = findBuilding(query.get('building'));
+  const flat = building.flats.find((f) => f.id === query.get('flat'));
+  const view: View = flat ? { kind: 'flat', flat: flat.id } : { kind: 'building' };
+  return { building, view, day: number('day', 1, 365), minute: number('minute', 0, 1439) };
+}
+const first = readAddress();
 const now = new Date();
-const number = (name: string, low: number, high: number) => {
-  const value = Number(query.get(name) ?? NaN);
-  return value >= low && value <= high ? Math.round(value) : undefined;
-};
-const startFlat = first.flats.find((f) => f.id === query.get('flat'));
 
 export const useStore = create<State>((set, get) => ({
-  building: first,
-  view: startFlat ? { kind: 'flat', flat: startFlat.id } : { kind: 'building' },
-  day: number('day', 1, 365) ?? dayOfYear({ year: YEAR, month: now.getMonth() + 1, day: Math.min(now.getDate(), 28) }),
-  minute: number('minute', 0, 1439) ?? 960,
+  building: first.building,
+  view: first.view,
+  day: first.day ?? dayOfYear({ year: YEAR, month: now.getMonth() + 1, day: now.getDate() }),
+  minute: first.minute ?? 960,
   playing: false,
-  offers: listOffers(first),
+  offers: listOffers(first.building),
   sun: null,
   matches: null,
   pointed: null,
+  slow: false,
   set,
   openBuilding(id) {
     const building = findBuilding(id);
     set({ building, view: { kind: 'building' }, offers: listOffers(building), sun: null, matches: null, pointed: null });
     computeSun();
+    const url = new URL(location.href);
+    url.search = building === buildings[0] ? '' : `?building=${building.data.id}`;
+    history.replaceState(null, '', url);
   },
   open(view) {
+    const { building, day, minute, view: before } = get();
     set({ view, pointed: null });
-    const { building, day, minute } = get();
     const url = new URL(location.href);
     url.search = '';
     if (building !== buildings[0]) url.searchParams.set('building', building.data.id);
@@ -77,9 +89,20 @@ export const useStore = create<State>((set, get) => ({
       url.searchParams.set('day', String(day));
       url.searchParams.set('minute', String(Math.round(minute)));
     }
-    history.replaceState(null, '', url);
+    // Opening or closing a flat is a step that the browser's Back button can undo.
+    if (flatOf(building, before) !== flatOf(building, view)) history.pushState(null, '', url);
+    else history.replaceState(null, '', url);
   },
 }));
+
+addEventListener('popstate', () => {
+  const { building, view } = readAddress();
+  if (building !== useStore.getState().building) {
+    useStore.setState({ building, offers: listOffers(building), sun: null, matches: null });
+    computeSun();
+  }
+  useStore.setState({ view, pointed: null });
+});
 
 export const flatOf = (building: Building, view: View) =>
   view.kind === 'flat' || view.kind === 'window' ? building.flats.find((f) => f.id === view.flat) : undefined;

@@ -18,6 +18,7 @@ class Guard extends Component<{ children: ReactNode; instead: ReactNode }, { bro
 export function StageArea() {
   const building = useStore((s) => s.building);
   const atStart = useStore((s) => s.view.kind === 'building');
+  const slow = useStore((s) => s.slow);
   const [works] = useState(canDraw3D);
   const [pictures, setPictures] = useState(() => !works || new URLSearchParams(location.search).has('pictures'));
   const [rate, setRate] = useState(() => new URLSearchParams(location.search).has('rate'));
@@ -43,7 +44,16 @@ export function StageArea() {
         )}
       </div>
       <TimeRail />
-      {atStart && !pictures && <p className="tip">Pick a flat on the building to open it</p>}
+      {slow && !pictures ? (
+        <p className="tip">
+          3D is slow on this device.{' '}
+          <button type="button" className="link" onClick={() => setPictures(true)}>
+            Show pictures
+          </button>
+        </p>
+      ) : (
+        atStart && !pictures && <p className="tip">Pick a flat on the building to open it</p>
+      )}
       <details className="extras">
         <summary>View options</summary>
         {works && (
